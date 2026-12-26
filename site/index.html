@@ -10,6 +10,7 @@
 <!-- head -->
 <link rel="stylesheet" href="./src/styles.css">
 <link rel="stylesheet" href="./src/front.css">
+<script type="module" src="./src/turn/start.ts"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false"><clipPath id="wave" clipPathUnits="objectBoundingBox"><path d="M0 .05C.14 0 .32 .075 .5 .04S.84 .005 1 .045V1H0Z"/></clipPath></svg>
@@ -19,7 +20,7 @@
     <div id="sky"></div>
     <h1>Australian Animal Stories</h1>
     <p>{Three} real animals and their true stories. Meet them in 3D, then play your way along. Free, for ages 7 to 12.</p>
-    <ul data-doors></ul>
+    <div class="turntable"><ul data-doors></ul></div>
   </section>
   <section id="animals" aria-label="The animals">
     <div data-scenes></div>

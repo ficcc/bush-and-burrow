@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ANIMALS } from '../../content/load.ts';
-import { faint, openAll, PAGES, PARTS, places, problemsOn, shutOut, stray } from './helpers.ts';
+import { CARD, faint, openAll, PAGES, PARTS, places, problemsOn, shutOut, stray, turning, whole } from './helpers.ts';
 
 /** Answers for the sister sites, so that no test asks the real ones. */
 const sisters = (page: Page) => page.route('https://ficcc.github.io/**', (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>A sister site</title>' }));
@@ -145,6 +145,8 @@ test('a tap on an animal opens its site', async ({ page, isMobile }) => {
 test('every page can be used with a keyboard, and shows where you are', async ({ page, isMobile }) => {
   test.skip(isMobile, 'needs a keyboard');
   await sisters(page);
+  // tests/e2e/turning.spec.ts looks at what comes with the 3D.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const file of PAGES) {
     await openAll(page, file);
     const links = await page.locator('a').count();
@@ -197,7 +199,7 @@ for (const [width, height] of [[320, 740], [375, 812], [430, 932], [520, 900], [
     const blank = await context.newPage();
     await page.emulateMedia({ reducedMotion: motion });
     await page.setViewportSize({ width, height });
-    await openAll(page, 'index.html');
+    if (motion === 'no-preference' && CARD) { await turning(page); await whole(page); } else await openAll(page, 'index.html');
     const long = await page.evaluate(() => document.documentElement.scrollHeight);
     let looked = 0;
     for (let y = 0; y < long; y += height - 120) {
@@ -210,7 +212,7 @@ for (const [width, height] of [[320, 740], [375, 812], [430, 932], [520, 900], [
   });
 }
 
-test('nothing moves by itself, and nothing moves at all for people who asked for less motion', async ({ page }) => {
+test('but for the animals of the first screen nothing moves by itself, and nothing moves at all for people who asked for less motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/index.html');
   const moving = () => page.evaluate(() => document.getAnimations().map((a) => a.timeline === document.timeline));

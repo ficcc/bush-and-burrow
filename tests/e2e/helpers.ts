@@ -1,11 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
-import { type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { ANIMALS } from '../../content/load.ts';
 
 export const PAGES = ['index.html', 'thanks.html'];
 
 /** Opens a page, asks for every picture without scrolling to it, and waits until all of it is there. */
 export async function openAll(page: Page, file: string): Promise<void> {
   await page.goto(`/${file}`);
+  await whole(page);
+}
+export async function whole(page: Page): Promise<void> {
   await page.evaluate(async () => {
     for (const img of document.images) img.loading = 'eager';
     await document.fonts.ready;
@@ -13,10 +17,26 @@ export async function openAll(page: Page, file: string): Promise<void> {
   });
 }
 
+/** GitHub's machines have no graphics card. There the 3D is made and drawn, but so slowly that the pictures soon come back. What needs moving animals is tested before a change is sent there. */
+export const CARD = !process.env.GITHUB_ACTIONS;
+/** Says that the device has this graphics card. */
+export const withGraphics = (page: Page, name = 'A graphics card') => page.addInitScript((name) => {
+  const ask = WebGL2RenderingContext.prototype.getParameter;
+  WebGL2RenderingContext.prototype.getParameter = function (what: number) { return what === 0x9246 || what === 0x1f01 ? name : ask.call(this, what) as unknown; };
+}, name);
+/** Opens the front page and waits until every animal of the first screen is there in 3D. */
+export async function turning(page: Page): Promise<void> {
+  await withGraphics(page);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/index.html');
+  await expect(page.locator('.doors .turns')).toHaveCount(ANIMALS.length, { timeout: CARD ? 15_000 : 40_000 });
+}
+
 /** Everything that goes wrong on the page from now on. */
 export function problemsOn(page: Page): string[] {
   const problems: string[] = [];
-  page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) problems.push(m.text()); });
+  // A computer without a graphics card complains that taking a picture of the page is slow.
+  page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !m.text().includes('GPU stall due to ReadPixels')) problems.push(m.text()); });
   page.on('pageerror', (e) => problems.push(e.message));
   return problems;
 }

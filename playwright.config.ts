@@ -13,7 +13,11 @@ export default defineConfig({
   workers: github ? 2 : 3,
   timeout: github ? 60_000 : 20_000,
   reporter: [[github ? 'list' : 'dot']],
-  use: { baseURL: 'http://localhost:4213', timezoneId: 'Australia/Sydney', locale: 'en-AU' },
+  use: {
+    baseURL: 'http://localhost:4213', timezoneId: 'Australia/Sydney', locale: 'en-AU',
+    // GitHub's machines have no graphics card.
+    launchOptions: { args: github ? ['--enable-unsafe-swiftshader'] : ['--ignore-gpu-blocklist', '--enable-gpu', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])] },
+  },
   // Builds the site into a folder of its own, and serves it.
   webServer: {
     command: 'npm run build -- --outDir ../dist-e2e && npx vite preview --config site/vite.config.ts --outDir ../dist-e2e --port 4213 --strictPort',

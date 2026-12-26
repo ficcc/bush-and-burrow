@@ -6,28 +6,37 @@ body > svg { position: absolute; }
 /* The page is one way down: from the evening sky to the red earth, into a pond, and out to sea.
    --step is what the pictures move by: a hundredth of the height of a scene. */
 :root { --step: var(--sv); --night: #1f1a45; --dusk: #8a5a8e; }
-.land { --shade: 38 18 40; --soil: #26122a; }
-.pond { --shade: 10 34 32; --soil: #0a2220; }
-.sea { --shade: 4 26 36; --soil: #041a24; }
+.land { --shade: 38 18 40; --soil: #26122a; --glow: 226 128 84; }
+.pond { --shade: 10 34 32; --soil: #0a2220; --glow: 96 164 124; }
+.sea { --shade: 4 26 36; --soil: #041a24; --glow: 62 164 186; }
 
 /* The first screen: the name, and a door to every animal. */
-#opening { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; min-height: calc(92 * var(--sv)); padding: calc(var(--menu) + 24px) var(--edge) calc(14 * var(--sv)); background: linear-gradient(var(--night), #4d3a78 52%, var(--dusk)); }
+#opening { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; min-height: calc(92 * var(--sv)); padding: calc(var(--menu) + 24px) var(--edge) max(14 * var(--sv), 90px); background: linear-gradient(var(--night), #4d3a78 52%, var(--dusk)); }
 /* The first scene reaches up behind them, not over them. */
 #opening > :not(#sky) { position: relative; z-index: 1; }
 #sky { position: absolute; inset: 0 0 20%; background: url("./pictures/stars.svg") 0 0 / 720px 480px; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
 #opening h1 { font-size: clamp(38px, 6.4vw, 150px); line-height: 1.02; text-wrap: balance; }
 #opening > p { margin-top: clamp(18px, 2vw, 48px); max-width: 46ch; font-size: clamp(18px, 1.6vw, 30px); }
-.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(10px, 2vw, 28px); margin-top: clamp(28px, 5vh, 56px); padding: 0; list-style: none; }
-.doors li { position: relative; display: grid; border-radius: 14px; overflow: hidden; background: rgb(var(--shade)); }
-.doors img { display: block; width: 100%; height: clamp(76px, 20vh, 210px); padding: clamp(8px, 1.6vw, 22px); object-fit: contain; }
-.doors .land img { background: linear-gradient(#d98a63, #a94a30 62%, #8f3a26); }
-.doors .pond img { background: linear-gradient(#5c8f74, #3c6b5c 55%, #8a7a4c); }
-.doors .sea img { background: linear-gradient(#4aa2ac, #186476 60%, #0d4455); }
-.doors a { padding: 11px clamp(10px, 1.6vw, 22px) 13px; font: 400 clamp(18px, 1.9vw, 26px)/1.15 var(--serif); color: var(--text); text-decoration: none; }
+.turntable { position: relative; margin-top: clamp(12px, 3vh, 36px); }
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(10px, 2vw, 28px); padding: 0; list-style: none; }
+/* No box round an animal, only a little light behind it from where it lives. */
+.doors li { position: relative; display: grid; background: radial-gradient(closest-side at 50% 44%, rgb(var(--glow) / .5), rgb(var(--glow) / .2) 55%, rgb(var(--glow) / 0)); }
+/* Wider than their places: there is room at the sides of an animal, and nothing round it that could touch. */
+.doors img { display: block; width: 118%; margin-left: -9%; height: clamp(110px, 34vh, 460px); object-fit: contain; }
+.doors a { padding: 4px 6px 10px; font: 400 clamp(18px, 2.4vw, 34px)/1.15 var(--serif); color: var(--text); text-align: center; text-decoration: none; }
 .doors a::before { content: ""; position: absolute; inset: 0; }
 .doors li:hover a { text-decoration: underline; text-decoration-thickness: 1px; }
 .doors a:focus-visible { outline: none; }
 .doors a:focus-visible::before { outline: 3px solid var(--mark); outline-offset: -3px; border-radius: 14px; }
+/* Once an animal is there in 3D it takes the place of its picture. A finger moving up or down still scrolls the page. */
+.turntable canvas { position: absolute; top: 0; left: calc(-1 * var(--edge)); width: calc(100% + 2 * var(--edge)); height: 100%; pointer-events: none; }
+.doors .turns { touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.doors .turns a { cursor: inherit; }
+.doors .held { cursor: grabbing; }
+.doors .turns img { visibility: hidden; }
+/* It lies in the room below the animals, so nothing moves when it comes. */
+.turntable .help { position: absolute; top: 100%; left: 0; right: 0; width: fit-content; max-width: 100%; margin: 6px auto 0; padding: 2px 20px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 16px; border-radius: 26px; background: rgb(31 26 69 / .74); color: var(--text); }
+.turntable button { min-height: 44px; padding: 8px 2px; border: 0; background: none; font: inherit; color: var(--mark); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* A scene. All of them are built the same way: the words on the left, the animal on the right, the games below. */
 .scene { position: relative; isolation: isolate; display: grid; grid-template: 1fr auto / var(--two); gap: 24px var(--between); min-height: calc(100 * var(--sv)); padding: calc(var(--menu) + 24px) var(--edge) calc(9 * var(--sv) + 16px); background: var(--soil); }
@@ -90,8 +99,7 @@ body > svg { position: absolute; }
   .animal { top: 50%; left: 50%; width: 88vw; height: 60vw; }
   .scene:first-child { background: linear-gradient(transparent 70vw, var(--soil) 96vw); }
   .near { bottom: 16vw; height: 33vw; -webkit-mask-image: none; mask-image: none; }
-  .doors img { height: auto; aspect-ratio: 5 / 4; padding: 6px; }
-  .doors a { padding: 9px 10px 11px; }
+  .doors img { width: 120%; margin-left: -10%; height: auto; aspect-ratio: 8 / 5; }
   .words { max-width: none; }
   .ways .go::before { inset: 0 0 auto; height: 84vw; }
   .words p { margin-top: 12px; }

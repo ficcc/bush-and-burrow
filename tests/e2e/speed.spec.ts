@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { CARD } from './helpers.ts';
 
 /* Timed one at a time, after every other test, so nothing else is using the computer. */
 for (const [file, what] of [['index.html', 'the front page'], ['thanks.html', 'the thank-you page']] as const) {
@@ -48,4 +49,32 @@ test('the pictures move smoothly past each other on a slow phone', async ({ page
   console.log(`scrolling: ${speed.toFixed(0)} pictures a second`);
   // GitHub's machines have no graphics card. There the limit only finds what has become much slower.
   expect(speed).toBeGreaterThanOrEqual(process.env.GITHUB_ACTIONS ? 15 : 40);
+});
+
+test('the animals of the first screen turn smoothly on a slow phone, and the page can be used while they arrive', async ({ page }) => {
+  test.skip(!CARD, 'needs a graphics card');
+  await page.addInitScript(() => {
+    const seen = { longest: 0, draws: 0 };
+    Object.assign(globalThis, { seen });
+    new PerformanceObserver((list) => { for (const e of list.getEntries()) seen.longest = Math.max(seen.longest, e.duration); }).observe({ type: 'longtask', buffered: true });
+    const clear = WebGL2RenderingContext.prototype.clear;
+    // Every picture begins with wiping all of the canvas.
+    WebGL2RenderingContext.prototype.clear = function (what) { if (!this.isEnabled(this.SCISSOR_TEST)) seen.draws++; clear.call(this, what); };
+  });
+  const phone = await page.context().newCDPSession(page);
+  await phone.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/index.html');
+  const start = performance.now();
+  await expect(page.locator('.doors .turns')).toHaveCount(3, { timeout: 15_000 });
+  const arrived = (performance.now() - start) / 1000;
+  const { speed, longest } = await page.evaluate(async () => {
+    const { seen } = globalThis as unknown as { seen: { longest: number; draws: number } };
+    const before = seen.draws;
+    await new Promise((done) => { setTimeout(done, 4000); });
+    return { speed: (seen.draws - before) / 4, longest: seen.longest };
+  });
+  console.log(`turning: there after ${arrived.toFixed(1)} s, the longest wait ${Math.round(longest)} ms, ${speed.toFixed(0)} pictures a second`);
+  expect(speed).toBeGreaterThanOrEqual(30);
+  expect(longest).toBeLessThan(600);
 });

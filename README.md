@@ -12,11 +12,11 @@ The front page of our free websites for children aged 7 to 12. Each one has an A
 
 ## What is here
 
-- **The front page** (`index.html`): one picture from the red earth to a pond to the sea, with an animal in each. Below it are the three stories and their games.
+- **The front page** (`index.html`): the animals turning slowly in the evening sky, and below them a scene for each one, from the red earth to a pond to the sea, with its story and its games.
 - **Thank you** (`thanks.html`): everyone whose studies, sightings, recordings, news stories, letters and code the sites use, with a link and the licence.
 - **For search engines**: `sitemap.xml` lists every page of all the sites.
 
-The pages have no JavaScript. They ask no other site for anything, set no cookies and store nothing.
+The pages ask no other site for anything, set no cookies and store nothing. Their only JavaScript turns the animals of the first screen, and everything works without it: the 3D is fetched after the rest of the page is there, and people without a graphics card, or who asked for less motion or less data, keep the still pictures.
 
 ## Running it
 
@@ -43,9 +43,10 @@ npm run e2e        # browser tests
 The animal first gets a site of its own, in a repository of its own, like the three above. The wombat site is the best one to start from: it is the newest and the smallest. Then, here:
 
 1. **Its entry.** Add it to `content/animals.json`. That alone gives it a door on the first screen, a scene with its story and its games, its repository, its section on the thank-you page and its pages in the sitemap. The words that count the animals (“Three real animals”) and list them change by themselves.
-2. **Its pictures.** Every scene is built from the same layers, so a new one looks and moves like the others. Add them to the list in `scripts/pictures.ts` and run that. For an animal called `koala` they are `koala.webp` (the animal by itself), `koala-far-wide.webp` and `koala-far-tall.webp` (what is far away, for a computer and for a phone) and `koala-near.webp` (what is close by). An animal that stands on the ground has `"stands": true` in its entry, and also `koala-wide.webp` and `koala-tall.webp`: the animal with its ground. A test names every picture that is missing. An animal can live on the `land`, in the `pond` or in the `sea`. A new kind of place gets its colours in `site/src/front.css`, beside those three.
-3. **Its sources.** Run `npm run sisters` and `npm test`. `tests/unit/credits.test.ts` names every source of the new site that is not thanked yet. Add each one to `content/credits.json`, or to `content/left-out.json` with the reason.
-4. **The README and the sharing picture.** Add it to the table above. Run `npm run build` and `npx tsx scripts/share.ts`.
+2. **Its pictures.** Every scene is built from the same layers, so a new one looks and moves like the others. Add them to the list in `scripts/pictures.ts` and run that. For an animal called `koala` they are `koala-far-wide.webp` and `koala-far-tall.webp` (what is far away, for a computer and for a phone), `koala-near.webp` (what is close by) and `doors/koala.webp` (the animal of the first screen, 800 by 500). An animal that swims also has `koala.webp`: the animal by itself. One that stands on the ground has `"stands": true` in its entry, and instead `koala-wide.webp` and `koala-tall.webp`: the animal with its ground. A test names every picture that is missing. An animal can live on the `land`, in the `pond` or in the `sea`. A new kind of place gets its colours in `site/src/front.css`, beside those three.
+3. **Its 3D.** To let it turn on the first screen like the others, run `npm run sisters` and `npx tsx scripts/models.ts`, which copies its model into `models/`. Then add it to the list in `site/src/turn/animals.ts`, with the light of its own site, and run `npx tsx scripts/pictures.ts doors`, which draws its still picture with the same code. This can also be done later: an animal that is not in that list keeps its picture.
+4. **Its sources.** Run `npm run sisters` and `npm test`. `tests/unit/credits.test.ts` names every source of the new site that is not thanked yet. Add each one to `content/credits.json`, or to `content/left-out.json` with the reason.
+5. **The README and the sharing picture.** Add it to the table above. Run `npm run build` and `npx tsx scripts/share.ts`.
 
 The other sites need no change. Each of them links to this page, so the new animal can be found from all of them.
 
@@ -55,16 +56,17 @@ The tests try the page with five and with nine animals.
 
 Every push to `main` is tested on GitHub, and goes live by itself when all tests pass. When one fails, the site stays as it was. The other three sites work the same way.
 
-When one of the other sites changes, run `npm run sisters` and `npm test` here. They fail when a page, a game or a number that this page names is no longer there, or when somebody new must be thanked.
+When one of the other sites changes, run `npm run sisters` and `npm test` here. They fail when a page, a game or a number that this page names is no longer there, or when somebody new must be thanked. When a 3D animal has changed, run `npx tsx scripts/models.ts` and `npx tsx scripts/pictures.ts doors` as well.
 
 ## Where things are
 
 | Folder | What is in it |
 |---|---|
 | `content/` | The name and address of the site, the animals, and everyone we thank |
-| `site/` | The two pages, their styles and pictures |
+| `site/` | The two pages, their styles and pictures, and in `src/turn/` the turning animals |
+| `models/` | The 3D animals, copied from their own sites by `scripts/models.ts`. Change them there, not here |
 | `build/` | Fills the pages when the site is built, and writes the sitemap and the licences |
-| `scripts/` | Makes the pictures, fetches the other sites, and looks for anything private |
+| `scripts/` | Makes the pictures, copies the 3D animals, fetches the other sites, and looks for anything private |
 | `tests/` | Unit tests and browser tests |
 
 ## Licences

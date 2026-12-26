@@ -12,7 +12,7 @@ const PICTURES = './src/pictures';
 const both = (name: string, className: string, alt: string, more: string): string => `<picture><source media="(max-width: 599px), (max-width: 1100px) and (orientation: portrait)" srcset="${PICTURES}/${name}-tall.webp"><img class="${className}" src="${PICTURES}/${name}-wide.webp" alt="${plain(alt)}"${more}></picture>`;
 
 /** The way to a scene, on the first screen. */
-const door = ({ id, home, meet }: Animal): string => `<li class="${home}"><img src="${PICTURES}/${id}.webp" alt=""><a href="#${id}">${plain(capital(meet.replace(/^Meet (the )?/, '')))}</a></li>`;
+const door = ({ id, home, meet }: Animal): string => `<li class="${home}"><img src="${PICTURES}/doors/${id}.webp" alt="" width="800" height="500"><a href="#${id}">${plain(capital(meet.replace(/^Meet (the )?/, '')))}</a></li>`;
 
 /** The scene of an animal. Every scene has the same parts in the same places: far away, the animal, close by, and in front of them the words and the games. */
 function scene({ id, home, title, about, meet, picture, stands, address, story, sources, games }: Animal, i: number): string {

@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { PAGES, sitemap } from '../../build/files.ts';
 import { fillPage } from '../../build/pages.ts';
 import { ANIMALS, CREDITS, SITE } from '../../content/load.ts';
+import { KINDS } from '../../site/src/turn/animals.ts';
 import { IDS, sister } from './sisters.ts';
 
 const filled = Object.fromEntries(PAGES.map((page) => [page, fillPage(readFileSync(`site/${page}`, 'utf8'), page, { site: SITE, animals: ANIMALS, credits: CREDITS })]));
@@ -31,9 +32,11 @@ describe.each(PAGES)('%s', (page) => {
     expect([jpg.readUInt16BE(size + 7), jpg.readUInt16BE(size + 5)]).toEqual([1200, 630]);
     expect(existsSync('site/public/icon.png')).toBe(true);
   });
-  test('is whole: nothing is left to fill, and no script is needed', () => {
+  test('is whole: nothing is left to fill, and its only script is the one that turns the animals', () => {
     expect(html).not.toMatch(/data-(doors|scenes|repositories|credits)|<!-- head|undefined|null|\{(three|Three|animals)\}/);
-    expect(html.replace(/<script type="application\/ld\+json">.*?<\/script>/s, '')).not.toMatch(/<script|\son\w+=/);
+    const turns = '<script type="module" src="./src/turn/start.ts"></script>';
+    expect(html.includes(turns)).toBe(page === 'index.html');
+    expect(html.replace(/<script type="application\/ld\+json">.*?<\/script>/s, '').replace(turns, '')).not.toMatch(/<script|\son\w+=/);
   });
   test('its links within this site lead somewhere', () => {
     for (const link of linksOf(html).filter((l) => !l.startsWith('http'))) {
@@ -85,7 +88,7 @@ test('every site has the same open licence as this one', () => {
 });
 
 test.each(ANIMALS)('the scene of the $id has all of its pictures', ({ id, stands, games }) => {
-  const needs = [id, `${id}-far-wide`, `${id}-far-tall`, `${id}-near`, ...(stands ? [`${id}-wide`, `${id}-tall`] : [])];
+  const needs = [`doors/${id}`, `${id}-far-wide`, `${id}-far-tall`, `${id}-near`, ...(stands ? [`${id}-wide`, `${id}-tall`] : [id])];
   expect(needs.filter((name) => !existsSync(`site/src/pictures/${name}.webp`))).toEqual([]);
   expect(games.length).toBeGreaterThan(0);
 });
@@ -104,4 +107,14 @@ test('a new animal gets a door, a scene, a repository, thanks and pages for sear
   expect(html).toContain('github.com/ficcc/quokka');
   expect(fillPage(readFileSync('site/thanks.html', 'utf8'), 'thanks.html', given)).toContain('Somebody Else');
   expect(sitemap(SITE.address, given.animals)).toContain('https://ficcc.github.io/quokka/story.html');
+});
+
+test('the 3D animals of the first screen are animals that we have, and each has its model', () => {
+  expect(Object.keys(KINDS).length).toBeGreaterThan(0);
+  for (const id of Object.keys(KINDS)) {
+    expect(ANIMALS.map((a) => a.id), id).toContain(id);
+    expect(existsSync(`models/${id}/site/src/front/model.ts`), id).toBe(true);
+  }
+  // Nothing is carried along that nobody sees.
+  expect(readdirSync('models').sort()).toEqual(Object.keys(KINDS).sort());
 });

@@ -1,6 +1,7 @@
 /** Photographs the 3D animals of the sister sites, for the front page. Run by hand when an animal changes, after `npm run sisters`:
  * npx tsx scripts/pictures.ts          all of them
  * npx tsx scripts/pictures.ts pond     only those whose name starts like this
+ * npx tsx scripts/pictures.ts doors    the animals of the first screen, as they are before they start to turn (first run scripts/models.ts)
  * npx tsx scripts/pictures.ts games    the small pictures of the games, from the cards of the sister sites
  * It only reads the sister sites. The pictures go to site/src/pictures/. */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -23,7 +24,6 @@ const SHOTS: Record<string, Shot> = {
   'wombat-wide': { of: 'wombat', size: [1920, 1632], look: [0.72, 0.1, 43, 5, 1.3], show: 'floor hole lip grass stones animal', quality: 0.7 },
   'wombat-far-tall': { of: 'wombat', size: [780, 1140], look: [0.62, 0.1, 33, -0.1, 1.4], show: 'sky floor stones trees veil', quality: 0.62 },
   'wombat-tall': { of: 'wombat', size: [780, 1140], look: [0.62, 0.1, 33, -0.1, 1.4], show: 'floor hole lip grass stones animal', quality: 0.66 },
-  wombat: { of: 'wombat', size: [900, 560], look: [0.72, 0.08, 24, 0, 0], show: 'animal', quality: 0.7 },
   'platypus-far-wide': { of: 'platypus', size: [1920, 1632], look: [0.35, 0.1, 19, 1.5, 0.6], show: 'sky floor stones plants veil', quality: 0.6 },
   'platypus-far-tall': { of: 'platypus', size: [780, 1140], look: [0.35, 0.1, 19, 0, 0.6], show: 'sky floor stones plants veil', quality: 0.55 },
   platypus: { of: 'platypus', size: [1240, 640], look: [0.42, 0.08, 11, -0.75, -0.3], show: 'animal', quality: 0.75 },
@@ -236,5 +236,37 @@ if ('games'.startsWith(only)) {
   })), { cards, whale });
   for (const [name, data] of made) writeFileSync(`${TO}/games/${name}.webp`, Buffer.from(data, 'base64'));
   console.log(made.length, 'games', `${Math.round(made.reduce((sum, [, data]) => sum + data.length * 0.75, 0) / 1024)} KB together`);
+}
+if ('doors'.startsWith(only)) {
+  // Drawn by the first screen's own code, so that nothing jumps when an animal starts to turn.
+  mkdirSync(`${TO}/doors`, { recursive: true });
+  const server = await createServer({
+    configFile: false, root: resolve('site'), cacheDir: resolve('.sisters/cache-doors'), appType: 'custom', logLevel: 'error',
+    server: { port: 4195, strictPort: true, fs: { allow: [resolve('.')] } }, optimizeDeps: { include: ['three', 'three/addons/utils/BufferGeometryUtils.js'], entries: [] },
+  });
+  await server.listen();
+  const page = await browser.newPage({ viewport: { width: 800, height: 500 } });
+  page.on('pageerror', (e) => console.log('doors', e.message));
+  await page.addInitScript('globalThis.__name = (f) => f');
+  await page.route('**/empty', (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }));
+  await page.goto('http://localhost:4195/empty');
+  const made = await page.evaluate(async () => {
+    const { KINDS } = await import(/* @vite-ignore */ `${location.origin}/src/turn/animals.ts`);
+    const { makeStage } = await import(/* @vite-ignore */ `${location.origin}/src/turn/stage.ts`);
+    const all: [string, string][] = [];
+    for (const id of Object.keys(KINDS)) {
+      const canvas = document.createElement('canvas');
+      const stage = makeStage(canvas, canvas.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: true }));
+      const actor = await stage.add(id);
+      stage.size(800, 500, 1);
+      actor.box = { left: 0, top: 0, width: 800, height: 500 };
+      stage.draw();
+      all.push([id, canvas.toDataURL('image/webp', 0.72).split(',')[1]!]);
+      stage.end();
+    }
+    return all;
+  });
+  for (const [name, data] of made) { writeFileSync(`${TO}/doors/${name}.webp`, Buffer.from(data, 'base64')); console.log(`doors/${name}`, `${Math.round(data.length * 0.75 / 1024)} KB`); }
+  await server.close();
 }
 await browser.close();
