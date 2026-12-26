@@ -1,0 +1,94 @@
+/* The shapes of the water’s edge take no room. */
+body > svg { position: absolute; }
+/* The menu lies on the sky of the first picture. */
+#menu { position: absolute; z-index: 3; top: 0; left: 0; right: 0; }
+
+/* One picture of Australia, cut from the land to the sea. Every animal has a strip, and a new one makes the picture longer. */
+#slice { display: grid; grid-template-rows: auto; grid-auto-rows: minmax(190px, 1fr); min-height: calc(100 * var(--sv)); }
+.strip { position: relative; isolation: isolate; display: flex; align-items: center; padding: 10px var(--edge) 34px; }
+.strip:last-child { padding-bottom: 20px; }
+.land { --shade: 38 22 52; --button: #ffb27a; --ink: #2b1206; }
+.pond { --shade: 12 33 31; --button: #ffd24a; --ink: #1d1a08; }
+.sea { --shade: 4 22 28; --button: #ffb087; --ink: #04161c; }
+
+/* What you look at: the place, the animal in it, and a shade behind the words. It reaches up over the strip before it, further than its waves are deep. */
+.view { position: absolute; z-index: -1; inset: -14% 0 0; overflow: hidden; clip-path: url(#wave); }
+.strip:nth-child(3n) .view { clip-path: url(#wave-back); }
+.strip:first-child .view { inset: 0; clip-path: none; }
+.view::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--shade) / .92), rgb(var(--shade) / .7) 32%, rgb(var(--shade) / 0) 54%); }
+.strip:first-child .view::after { background: linear-gradient(90deg, rgb(var(--shade) / .93), rgb(var(--shade) / .76) 34%, rgb(var(--shade) / 0) 57%), linear-gradient(rgb(var(--shade) / .6), rgb(var(--shade) / 0) 90px); }
+.sea .view { background: linear-gradient(100deg, transparent 62%, rgb(190 240 245 / .1) 64%, transparent 69%, transparent 78%, rgb(190 240 245 / .08) 81%, transparent 86%), linear-gradient(#1b6c7c, #125a69 45%, #0a4354); }
+.view img { position: absolute; display: block; }
+.place { width: 100%; height: 100%; object-fit: cover; object-position: 76% 84%; }
+.animal { top: 54%; left: 71%; width: min(36vw, 620px); height: 78%; object-fit: contain; transform: translate(-50%, -50%); }
+
+/* The first strip holds the name of the site above the first animal. */
+.strip:first-child { display: grid; align-content: space-between; gap: 18px; padding: calc(var(--menu) + 8px) var(--edge) 44px; }
+#intro { position: relative; z-index: 1; max-width: min(500px, 46vw); }
+#intro h1 { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.05; }
+#intro p { margin-top: 12px; font-size: clamp(17px, 1.6vw, 20px); }
+.words { max-width: min(420px, 42vw); }
+.words h2 { font-size: clamp(22px, 2.2vw, 30px); }
+.words p { margin: 4px 0 12px; }
+.words .go { background: var(--button); color: var(--ink); }
+/* Not a filter: that would shrink what is under the button to the button itself. */
+.words .go:hover { background-image: linear-gradient(rgb(255 255 255 / .22), rgb(255 255 255 / .22)); }
+/* The button reaches over the whole strip, so a tap on the animal works too. */
+.words .go::before { content: ""; position: absolute; inset: 0; }
+
+/* The stories, one after the other. */
+#stories { padding: 56px var(--edge) 0; }
+#stories > h2, #know > h2 { font-size: clamp(28px, 3vw, 42px); margin: 0 0 32px; }
+.story { display: grid; grid-template-columns: minmax(260px, 5fr) 7fr; gap: 20px clamp(24px, 4vw, 64px); padding: 32px 0 40px; border-top: 1px solid var(--rule); }
+.story h3 { font-size: clamp(24px, 2.3vw, 32px); }
+.story p { margin-top: 10px; max-width: 58ch; }
+.ways { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.ways a { padding: 10px 0; }
+.games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 0; list-style: none; }
+.games li { position: relative; }
+.games img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.games a { display: block; padding: 8px 0; font-weight: 600; line-height: 1.25; color: var(--text); text-decoration: none; }
+.games a::before { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.games a:hover { text-decoration: underline; }
+.games a:focus-visible { outline: none; }
+.games a:focus-visible::before { outline: 3px solid var(--mark); outline-offset: 3px; }
+
+#know { padding-top: 56px; }
+.fact { display: grid; grid-template-columns: minmax(200px, 3fr) 6fr; gap: 10px 48px; padding: 26px 0; border-top: 1px solid var(--rule); }
+.fact h3 { font-size: 24px; }
+.fact p { max-width: 62ch; }
+.fact :is(p, ul) + p { margin-top: 10px; }
+.read { display: grid; gap: 2px; margin-top: 6px; padding: 0; list-style: none; overflow-wrap: anywhere; }
+.read li { padding: 6px 0; }
+.read .small { display: block; }
+
+@media (max-width: 1000px) { .story { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .fact { grid-template-columns: minmax(0, 1fr); } .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* On a phone the animal is above its words. */
+@media (max-width: 520px) {
+  #slice { grid-auto-rows: auto; min-height: 0; }
+  /* Room for the picture as far as the animal’s feet, and for the words below them. */
+  .strip:first-child { min-height: calc(113vw + 194px); padding-bottom: 56px; }
+  #intro { max-width: none; }
+  #intro h1 { font-size: clamp(29px, 9vw, 40px); }
+  #intro p { margin-top: 8px; }
+  .words { max-width: none; width: 100%; }
+  .words p { margin: 2px 0 10px; }
+  .land .place { height: auto; }
+  .land .view { background: #8f3a26; }
+  .pond .place { object-position: 50% 100%; }
+  .strip { padding: 0 var(--edge) 56px; }
+  .strip:not(:first-child) { padding-top: 41vw; }
+  .strip:last-child { padding-bottom: 28px; }
+  .animal { top: calc(14% + 19vw); left: 50%; width: 82vw; height: 38vw; }
+  .view::after { background: linear-gradient(rgb(var(--shade) / 0) 40%, rgb(var(--shade) / .82) 64%); }
+  .strip:first-child .view::after { background: linear-gradient(rgb(var(--shade) / .9), rgb(var(--shade) / .72) 170px, rgb(var(--shade) / 0) 260px), linear-gradient(0deg, rgb(var(--shade) / .84) 130px, rgb(var(--shade) / .55) 185px, rgb(var(--shade) / 0) 235px); }
+}
+
+/* The animals swim into place once, and move a little when a strip is pointed at. */
+@media (prefers-reduced-motion: no-preference) {
+  .animal { animation: swim 2.6s cubic-bezier(.2, .7, .3, 1) both; transition: transform .6s ease-out; }
+  @keyframes swim { from { transform: translate(calc(-50% - 14vw), -46%); } }
+  .strip:hover .animal { transform: translate(calc(-50% + 14px), -52%); }
+}

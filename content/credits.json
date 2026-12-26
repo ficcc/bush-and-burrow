@@ -1,0 +1,730 @@
+[
+  {
+    "for": "wombat",
+    "kind": "study",
+    "by": "Kristina Sand Jørgensen, Alistair Melzer, Dave Harper and Owen T. Nevin",
+    "year": 2021,
+    "title": "Observations on the behaviour of the northern hairy-nosed wombat (Lasiorhinus krefftii) in a translocated population. Australian Mammalogy 43(1)",
+    "url": "https://doi.org/10.1071/AM20010",
+    "use": "How many cameras and videos there were. We read only its short summary.",
+    "licence": "CC BY-NC-ND 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  {
+    "for": "wombat",
+    "kind": "page",
+    "by": "Queensland Government",
+    "year": 2024,
+    "title": "Project news",
+    "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
+    "also": [
+      "https://www.qld.gov.au/"
+    ],
+    "use": "The story of our wombat.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "for": "wombat",
+    "kind": "page",
+    "by": "Queensland Government",
+    "year": 2024,
+    "title": "Wombat populations",
+    "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/creating-new-populations",
+    "use": "The homes of these wombats.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "for": "wombat",
+    "kind": "page",
+    "by": "Queensland Government",
+    "year": 2021,
+    "title": "Monitoring and management",
+    "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/monitoring-management",
+    "use": "The traps, the cameras and the fence.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "for": "wombat",
+    "kind": "page",
+    "by": "Queensland Government",
+    "year": 2021,
+    "title": "About northern hairy-nosed wombats",
+    "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/about-northern-hairy-nosed-wombats",
+    "use": "What they look like and how they live.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "for": "wombat",
+    "kind": "page",
+    "by": "Queensland Government",
+    "year": 2024,
+    "title": "Northern hairy-nosed wombat",
+    "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat",
+    "use": "What they look like.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "for": "wombat",
+    "kind": "page",
+    "by": "Queensland Government",
+    "year": 2022,
+    "title": "Wombat fun book",
+    "url": "https://www.qld.gov.au/__data/assets/pdf_file/0019/480124/wombat-fun-book.pdf",
+    "use": "Facts, told in our own words."
+  },
+  {
+    "for": "wombat",
+    "kind": "page",
+    "by": "Australian Wildlife Conservancy",
+    "title": "Richard Underwood Nature Refuge",
+    "url": "https://www.australianwildlife.org/sanctuaries/richard-underwood-nature-refuge",
+    "also": [
+      "https://www.australianwildlife.org/"
+    ],
+    "use": "The second home of these wombats."
+  },
+  {
+    "for": "wombat",
+    "kind": "page",
+    "by": "Australian Wildlife Conservancy",
+    "year": 2026,
+    "title": "Critically endangered female wombat found with pouch young in QLD",
+    "url": "https://www.australianwildlife.org/news-and-resources/press-release/diary-of-a-wombat",
+    "use": "The mother that a camera saw in 2026."
+  },
+  {
+    "for": "wombat",
+    "kind": "page",
+    "by": "The Wombat Foundation",
+    "title": "Wombats",
+    "url": "https://www.wombatfoundation.com.au/wombats/",
+    "also": [
+      "https://www.wombatfoundation.com.au/"
+    ],
+    "use": "Their senses, and how the refuge was made ready."
+  },
+  {
+    "for": "wombat",
+    "kind": "page",
+    "by": "MedlinePlus Genetics, National Library of Medicine, United States",
+    "title": "What is a gene?",
+    "url": "https://medlineplus.gov/genetics/understanding/basics/gene/",
+    "also": [
+      "https://medlineplus.gov/genetics/"
+    ],
+    "use": "What we get from each of our parents."
+  },
+  {
+    "for": "wombat",
+    "kind": "page",
+    "by": "WomSAT",
+    "title": "WomSAT",
+    "url": "https://www.womsat.org.au/womsat/",
+    "use": "We send visitors there to report a wombat."
+  },
+  {
+    "for": "wombat",
+    "kind": "page",
+    "by": "OpenAlex",
+    "title": "The entry of the camera study",
+    "url": "https://openalex.org/W3122013709",
+    "use": "The summary of the study was open to read here."
+  },
+  {
+    "for": "wombat",
+    "kind": "news",
+    "by": "Kathy McLeish, ABC News",
+    "year": 2017,
+    "title": "Queensland nature refuge celebrates birth of rare hairy nose wombat",
+    "url": "https://www.abc.net.au/news/2017-07-19/first-sighting-of-rare-baby-wombat/8724384",
+    "also": [
+      "https://www.abc.net.au/news/"
+    ],
+    "use": "The young one of 2017."
+  },
+  {
+    "for": "wombat",
+    "kind": "news",
+    "by": "Tobi Loftus, ABC News",
+    "year": 2026,
+    "title": "Northern hairy-nosed wombats are ‘picky’ with their homes, but they may survive in other habitats",
+    "url": "https://www.abc.net.au/news/2026-06-18/northern-hairy-nosed-wombat-radar-burrow-study-results/106811830",
+    "use": "How many there are, and their third home."
+  },
+  {
+    "for": "wombat",
+    "kind": "news",
+    "by": "EcoNews",
+    "year": 2026,
+    "title": "Who’s your daddy? Juvenile wombat’s DNA could solve genetic mystery",
+    "url": "https://econews.com.au/whos-your-daddy-juvenile-wombats-dna-could-solve-genetic-mystery/",
+    "also": [
+      "https://econews.com.au/"
+    ],
+    "use": "The young one of 2026, and the three males."
+  },
+  {
+    "for": "platypus",
+    "kind": "study",
+    "by": "Gilad Bino, Tahneal Hawke, Martin Lind, Tony Cory and Sarah May",
+    "year": 2026,
+    "title": "Rescue, return and re-establishment: movement ecology of repatriated platypuses following a drought-driven emergency rescue. Marine and Freshwater Research 77(12), MF26034",
+    "url": "https://doi.org/10.1071/MF26034",
+    "use": "The drought, the rescue, the way home, and where the platypuses were heard. We tell its facts in our own words, and use none of its text, pictures or data.",
+    "licence": "CC BY-NC-ND 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  {
+    "for": "platypus",
+    "kind": "page",
+    "by": "Taronga Zoo",
+    "year": 2020,
+    "title": "Platypus rescue",
+    "url": "https://taronga.org.au/about/newsroom/media-releases/platypus-rescue/",
+    "also": [
+      "https://taronga.org.au/"
+    ],
+    "use": "The evening of the rescue."
+  },
+  {
+    "for": "platypus",
+    "kind": "page",
+    "by": "Australian Museum",
+    "year": 2026,
+    "title": "Platypus",
+    "url": "https://australian.museum/learn/animals/mammals/platypus/",
+    "also": [
+      "https://australian.museum/"
+    ],
+    "use": "The body of a platypus, and how it swims and dives."
+  },
+  {
+    "for": "platypus",
+    "kind": "page",
+    "by": "Australian Platypus Conservancy",
+    "title": "The platypus bill, push rods and electroreception",
+    "url": "https://platypus.asn.au/the-platypus-bill-push-rods-and-electroreception/",
+    "also": [
+      "https://platypus.asn.au/"
+    ],
+    "use": "How the bill finds food."
+  },
+  {
+    "for": "platypus",
+    "kind": "page",
+    "by": "Australian Platypus Conservancy",
+    "title": "Platypus general features and fur colour",
+    "url": "https://platypus.asn.au/platypus-fur-colour-and-general-features/",
+    "use": "The feet, the fur and the tail."
+  },
+  {
+    "for": "platypus",
+    "kind": "page",
+    "by": "Australian Platypus Conservancy",
+    "title": "Platypus venom and spurs",
+    "url": "https://platypus.asn.au/platypus-venom-and-spurs/",
+    "use": "The spurs."
+  },
+  {
+    "for": "platypus",
+    "kind": "page",
+    "by": "Australian Platypus Conservancy",
+    "title": "Spotting hints",
+    "url": "https://platypus.asn.au/spotting-hints/",
+    "use": "How to tell a platypus from other animals."
+  },
+  {
+    "for": "platypus",
+    "kind": "page",
+    "by": "Australian Conservation Foundation and UNSW",
+    "title": "The platy-project",
+    "url": "https://www.acf.org.au/platy-project",
+    "use": "When to look for a platypus, and whom to tell."
+  },
+  {
+    "for": "platypus",
+    "kind": "page",
+    "by": "National Institute of Biomedical Imaging and Bioengineering, United States",
+    "year": 2023,
+    "title": "Ultrasound",
+    "url": "https://www.nibib.nih.gov/science-education/science-topics/ultrasound",
+    "also": [
+      "https://www.nibib.nih.gov/"
+    ],
+    "use": "How high a sound people can hear."
+  },
+  {
+    "for": "platypus",
+    "kind": "news",
+    "by": "Caroline Tang, UNSW",
+    "year": 2020,
+    "title": "More rescue missions possible as platypuses rehomed",
+    "url": "https://www.unsw.edu.au/newsroom/news/2020/05/more-rescue-missions-possible-as-platypuses-rehomed",
+    "also": [
+      "https://www.unsw.edu.au/"
+    ],
+    "use": "The food at the zoo, the rain, and the first three to go home."
+  },
+  {
+    "for": "platypus",
+    "kind": "news",
+    "by": "Michael Weaver, Region",
+    "year": 2020,
+    "title": "Platypus visitors return home to Tidbinbilla after summer rescue mission",
+    "url": "https://region.com.au/platypi-return-home-to-tidbinbilla-after-rescue-mission/373812/",
+    "also": [
+      "https://region.com.au/"
+    ],
+    "use": "The rain, and the way home."
+  },
+  {
+    "for": "platypus",
+    "kind": "news",
+    "by": "Claire Sams, Region",
+    "year": 2026,
+    "title": "How a getaway in Sydney saved Tidbinbilla platypuses from drought",
+    "url": "https://region.com.au/how-a-getaway-in-sydney-saved-tidbinbilla-platypuses-from-drought/990177/",
+    "use": "How many live there now."
+  },
+  {
+    "for": "whale",
+    "kind": "shown",
+    "by": "Yan Ropert-Coudert, Anton Pieter Van de Putte, Ryan R. Reisinger, Bruno Danis, Horst Bornemann, Daniel P. Costa, Jean-Benoit Charrassin, Luis A. Huckstadt, Ian D. Jonsen, Mary-Anne Lea, David Thompson, Leigh Torres, Phil N. Trathan, Simon Wotherspoon, Ben Raymond and Mark A. Hindell",
+    "year": 2020,
+    "title": "Standardized Data from the Retrospective Analysis of Antarctic Tracking Data Project from the Scientific Committee on Antarctic Research. Australian Antarctic Data Centre",
+    "url": "https://doi.org/10.4225/15/5afcb927e8162",
+    "use": "The paths of the whales with a tag.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "for": "whale",
+    "kind": "shown",
+    "by": "Everyone who shares sightings on iNaturalist",
+    "title": "Reports of humpback whales",
+    "url": "https://www.inaturalist.org/taxa/41566",
+    "use": "Sightings on the live map. Each links to its original, which names its observer.",
+    "licence": "Each report’s own licence, from CC0 to CC BY-NC-SA"
+  },
+  {
+    "for": "whale",
+    "kind": "shown",
+    "by": "Ted Cheeseman and everyone who shares photos on Happywhale",
+    "year": 2026,
+    "title": "Happywhale: Humpback whale in South Pacific Ocean, in Indian Ocean and in Southern Ocean. Published by OBIS-SEAMAP, read through GBIF",
+    "url": "https://happywhale.com",
+    "also": [
+      "https://doi.org/10.82144/4135f1a5",
+      "https://doi.org/10.82144/591826ed",
+      "https://doi.org/10.82144/762d6cfa"
+    ],
+    "use": "Sightings on the live map, and whales known by their tails.",
+    "licence": "CC BY-NC 4.0 for the collections, and each record’s own licence",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  {
+    "for": "whale",
+    "kind": "shown",
+    "by": "Australian Government environment department",
+    "title": "Biologically important areas for protected marine species",
+    "url": "https://www.dcceew.gov.au/environment/marine/bias",
+    "use": "Where whales travel, rest and have their calves.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "for": "whale",
+    "kind": "shown",
+    "by": "Natural Earth",
+    "title": "The coastlines",
+    "url": "https://www.naturalearthdata.com",
+    "use": "The land on the maps. Made with Natural Earth.",
+    "licence": "Public domain",
+    "licenceUrl": "https://www.naturalearthdata.com/about/terms-of-use/"
+  },
+  {
+    "for": "whale",
+    "kind": "shown",
+    "by": "Alison K. Stimpert, Lindsey E. Peavey, Ari S. Friedlaender and Douglas P. Nowacek",
+    "year": 2012,
+    "title": "Humpback Whale Song and Foraging Behavior on an Antarctic Feeding Ground, Acoustic File S1. PLOS ONE",
+    "url": "https://doi.org/10.1371/journal.pone.0051214",
+    "also": [
+      "https://commons.wikimedia.org/wiki/File:Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga"
+    ],
+    "use": "The whale song in the journey, from Wikimedia Commons. We converted it to MP3 and made it a little quieter.",
+    "licence": "CC BY 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  {
+    "for": "whale",
+    "kind": "shown",
+    "by": "Ellen C. Garland, Jason Gedamke, Melinda L. Rekdahl, Michael J. Noad, Claire Garrigue and Nick Gales",
+    "year": 2013,
+    "title": "Humpback Whale Song on the Southern Ocean Feeding Grounds: Implications for Cultural Transmission, Audio S1, S2, S3 and S5. PLOS ONE",
+    "url": "https://doi.org/10.1371/journal.pone.0079422",
+    "also": [
+      "https://commons.wikimedia.org/wiki/File:Humpback-Whale-Song-on-the-Southern-Ocean-Feeding-Grounds-Implications-for-Cultural-Transmission-pone.0079422.s002.oga"
+    ],
+    "use": "The pieces of the travelling song, from Wikimedia Commons. We cut them out, took away steady background noise, evened out the loudness and converted them to MP3.",
+    "licence": "CC BY 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  {
+    "for": "whale",
+    "kind": "study",
+    "by": "Virginia Andrews-Goff, Nick Gales, Simon Childerhouse, Sarah Laverick, Andrea Polanowski and Michael Double",
+    "year": 2023,
+    "title": "Australia’s east coast humpback whales: Satellite tag-derived movements on breeding grounds, feeding grounds and along the northern and southern migration. Biodiversity Data Journal 11",
+    "url": "https://doi.org/10.3897/BDJ.11.e114729",
+    "use": "Facts, told in our own words.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "for": "whale",
+    "kind": "study",
+    "by": "Jacob Bolin, Vanessa Moreno, Sonke Johnsen and Lorian Schweikert",
+    "year": 2025,
+    "title": "Humpback whale visual acuity allows silhouette detection but not fine detail discrimination over ecological distances. Proceedings of the Royal Society B 292(2047)",
+    "url": "https://doi.org/10.1098/rspb.2024.3101",
+    "use": "Facts, told in our own words."
+  },
+  {
+    "for": "whale",
+    "kind": "study",
+    "by": "Madeleine J. Brasier and Vanessa Pirotta",
+    "year": 2022,
+    "title": "Humpback Whales Have Super Feeding Events in Australian Waters. Frontiers for Young Minds 10",
+    "url": "https://kids.frontiersin.org/articles/10.3389/frym.2022.713720",
+    "use": "Facts, told in our own words.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "for": "whale",
+    "kind": "study",
+    "by": "Lyndon Brooks, Trish Franklin, Wally Franklin, Peter Harrison, Peter Corkeron and Kenneth H. Pollock",
+    "year": 2024,
+    "title": "Humpback whales (Megaptera novaeangliae) in Hervey Bay, Australia: a stopover for females early in their southern migration. Frontiers in Marine Science",
+    "url": "https://doi.org/10.3389/fmars.2024.1426248",
+    "use": "Facts, told in our own words.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "for": "whale",
+    "kind": "study",
+    "by": "Franke E. Fish and Juliann M. Battle",
+    "year": 1995,
+    "title": "Hydrodynamic design of the humpback whale flipper. Journal of Morphology 225(1)",
+    "url": "https://doi.org/10.1002/jmor.1052250105",
+    "use": "Facts, told in our own words."
+  },
+  {
+    "for": "whale",
+    "kind": "study",
+    "by": "F. E. Fish, P. W. Weber, M. M. Murray and L. E. Howle",
+    "year": 2011,
+    "title": "The Tubercles on Humpback Whales’ Flippers: Application of Bio-Inspired Technology. Integrative and Comparative Biology 51(1)",
+    "url": "https://doi.org/10.1093/icb/icr016",
+    "use": "Facts, told in our own words."
+  },
+  {
+    "for": "whale",
+    "kind": "study",
+    "by": "Ellen C. Garland, Anne W. Goldizen, Melinda L. Rekdahl, Rochelle Constantine, Claire Garrigue, Nan Daeschler Hauser, M. Michael Poole, Jooke Robbins and Michael J. Noad",
+    "year": 2011,
+    "title": "Dynamic Horizontal Cultural Transmission of Humpback Whale Song at the Ocean Basin Scale. Current Biology 21(8)",
+    "url": "https://doi.org/10.1016/j.cub.2011.03.019",
+    "use": "Facts, told in our own words."
+  },
+  {
+    "for": "whale",
+    "kind": "study",
+    "by": "Thomas J. Lisney and Shaun P. Collin",
+    "year": 2018,
+    "title": "Retinal Topography in Two Species of Baleen Whale (Cetacea: Mysticeti). Brain, Behavior and Evolution 92(3-4)",
+    "url": "https://doi.org/10.1159/000495285",
+    "use": "Facts, told in our own words."
+  },
+  {
+    "for": "whale",
+    "kind": "study",
+    "by": "Michael J. Noad, Eric Kniest and Rebecca A. Dunlop",
+    "year": 2019,
+    "title": "Boom to bust? Implications for the continued rapid growth of the eastern Australian humpback whale population despite recovery. Population Ecology",
+    "url": "https://doi.org/10.1002/1438-390X.1014",
+    "use": "How many whales there were in 2015, as told in the study by Lyndon Brooks and others."
+  },
+  {
+    "for": "whale",
+    "kind": "study",
+    "by": "Kylie Owen, Joseph D. Warren, Michael J. Noad, David Donnelly, Anne W. Goldizen and Rebecca A. Dunlop",
+    "year": 2015,
+    "title": "Effect of prey type on the fine-scale feeding behaviour of migrating east Australian humpback whales. Marine Ecology Progress Series",
+    "url": "https://doi.org/10.3354/meps11551",
+    "use": "Facts, told in our own words."
+  },
+  {
+    "for": "whale",
+    "kind": "study",
+    "by": "C. Salgado Kent, C. Jenner, M. Jenner, P. Bouchet and E. Rexstad",
+    "year": 2012,
+    "title": "Southern Hemisphere Breeding Stock D humpback whale population estimates from North West Cape, Western Australia. Journal of Cetacean Research and Management 12(1)",
+    "url": "https://journal.iwc.int/index.php/jcrm/article/view/588",
+    "use": "Facts, told in our own words.",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  {
+    "for": "whale",
+    "kind": "study",
+    "by": "Joshua N. Smith, Hedley S. Grantham, Nick Gales, Michael C. Double, Michael J. Noad and David Paton",
+    "year": 2012,
+    "title": "Identification of humpback whale breeding and calving habitat in the Great Barrier Reef. Marine Ecology Progress Series 447",
+    "url": "https://doi.org/10.3354/meps09462",
+    "use": "Facts, told in our own words."
+  },
+  {
+    "for": "whale",
+    "kind": "page",
+    "by": "Alaska Department of Fish and Game",
+    "title": "Humpback Whale Species Profile",
+    "url": "https://www.adfg.alaska.gov/index.cfm?adfg=humpbackwhale.main",
+    "use": "Facts, told in our own words."
+  },
+  {
+    "for": "whale",
+    "kind": "page",
+    "by": "Australian Antarctic Program",
+    "title": "Humpback whale",
+    "url": "https://www.antarctica.gov.au/about-antarctica/animals/whales/humpback-whale/",
+    "use": "Facts, told in our own words."
+  },
+  {
+    "for": "whale",
+    "kind": "page",
+    "by": "Australian Museum",
+    "title": "Humpback Whale",
+    "url": "https://australian.museum/learn/animals/mammals/humpback-whale/",
+    "use": "Facts, told in our own words."
+  },
+  {
+    "for": "whale",
+    "kind": "page",
+    "by": "NOAA Fisheries",
+    "title": "Humpback Whale",
+    "url": "https://www.fisheries.noaa.gov/species/humpback-whale",
+    "use": "Facts, told in our own words."
+  },
+  {
+    "for": "whale",
+    "kind": "page",
+    "by": "NSW Threatened Species Scientific Committee",
+    "year": 2022,
+    "title": "Final determination to remove the humpback whale from the threatened species list",
+    "url": "https://www.environment.nsw.gov.au/sites/default/files/final-determination-megapteranovae-angliae-delist.pdf",
+    "use": "Facts, told in our own words."
+  },
+  {
+    "for": "whale",
+    "kind": "page",
+    "by": "Queensland Government",
+    "title": "Whales (Humpback)",
+    "url": "https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-mammals/whales",
+    "use": "Facts, told in our own words.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "for": "whale",
+    "kind": "news",
+    "by": "Belinda Smith, ABC News",
+    "year": 2025,
+    "title": "Eastern Australian humpback whale population now well above pre-whaling levels, report finds",
+    "url": "https://www.abc.net.au/news/science/2025-10-07/humpback-whales-eastern-population-numbers-rebound-estimate/105843256",
+    "use": "How many whales there are now. It tells of work by Lyndon Brooks, Trish Franklin, Wally Franklin and others."
+  },
+  {
+    "for": "all",
+    "kind": "letters",
+    "by": "Frank Grießhammer, for Adobe",
+    "title": "Source Serif 4",
+    "url": "https://github.com/adobe-fonts/source-serif",
+    "use": "The letters of the headings.",
+    "licence": "SIL Open Font License 1.1",
+    "licenceUrl": "https://openfontlicense.org",
+    "packages": [
+      "@fontsource/source-serif-4"
+    ]
+  },
+  {
+    "for": "all",
+    "kind": "letters",
+    "by": "Paul Hunt, for Adobe",
+    "title": "Source Sans 3",
+    "url": "https://github.com/adobe-fonts/source-sans",
+    "use": "The letters of the text.",
+    "licence": "SIL Open Font License 1.1",
+    "licenceUrl": "https://openfontlicense.org",
+    "packages": [
+      "@fontsource/source-sans-3"
+    ]
+  },
+  {
+    "for": "all",
+    "kind": "code",
+    "by": "The three.js authors",
+    "title": "three.js",
+    "url": "https://threejs.org",
+    "use": "Draws the animals in 3D.",
+    "licence": "MIT",
+    "packages": [
+      "three"
+    ]
+  },
+  {
+    "for": "all",
+    "kind": "code",
+    "by": "Mike Bostock",
+    "title": "TopoJSON and World Atlas",
+    "url": "https://github.com/topojson",
+    "use": "Turned the coastlines of Natural Earth into our maps.",
+    "licence": "ISC",
+    "packages": [
+      "topojson-client",
+      "world-atlas"
+    ]
+  },
+  {
+    "for": "all",
+    "kind": "code",
+    "by": "Evan You and the Vite contributors",
+    "title": "Vite",
+    "url": "https://vite.dev",
+    "use": "Puts the pages together.",
+    "licence": "MIT",
+    "packages": [
+      "vite"
+    ]
+  },
+  {
+    "for": "all",
+    "kind": "code",
+    "by": "Microsoft",
+    "title": "TypeScript and Playwright",
+    "url": "https://www.typescriptlang.org",
+    "use": "The language of the code, and the tests in a browser.",
+    "licence": "Apache 2.0",
+    "packages": [
+      "typescript",
+      "@playwright/test"
+    ]
+  },
+  {
+    "for": "all",
+    "kind": "code",
+    "by": "Anthony Fu and the Vitest contributors",
+    "title": "Vitest",
+    "url": "https://vitest.dev",
+    "use": "Runs the tests.",
+    "licence": "MIT",
+    "packages": [
+      "vitest"
+    ]
+  },
+  {
+    "for": "all",
+    "kind": "code",
+    "by": "Deque Systems",
+    "title": "axe-core",
+    "url": "https://github.com/dequelabs/axe-core",
+    "use": "Checks that everyone can use the pages.",
+    "licence": "MPL 2.0",
+    "packages": [
+      "@axe-core/playwright"
+    ]
+  },
+  {
+    "for": "all",
+    "kind": "code",
+    "by": "Hiroki Osame",
+    "title": "tsx",
+    "url": "https://tsx.hirok.io",
+    "use": "Runs our scripts.",
+    "licence": "MIT",
+    "packages": [
+      "tsx"
+    ]
+  },
+  {
+    "for": "all",
+    "kind": "code",
+    "by": "Eemeli Aro",
+    "title": "yaml",
+    "url": "https://eemeli.org/yaml/",
+    "use": "Reads settings in the tests.",
+    "licence": "ISC",
+    "packages": [
+      "yaml"
+    ]
+  },
+  {
+    "for": "all",
+    "kind": "code",
+    "by": "The DefinitelyTyped contributors",
+    "title": "DefinitelyTyped",
+    "url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+    "use": "Describes the code of others to our own.",
+    "licence": "MIT",
+    "packages": [
+      "@types/node",
+      "@types/three",
+      "@types/topojson-client",
+      "@types/topojson-specification"
+    ]
+  },
+  {
+    "for": "all",
+    "kind": "code",
+    "by": "The NumPy and SciPy developers",
+    "title": "NumPy and SciPy",
+    "url": "https://scipy.org",
+    "use": "Cut the whale song into pieces.",
+    "licence": "BSD 3-Clause",
+    "packages": [
+      "numpy",
+      "scipy"
+    ]
+  },
+  {
+    "for": "all",
+    "kind": "code",
+    "by": "Jeffrey A. Clark and contributors",
+    "title": "Pillow",
+    "url": "https://python-pillow.org",
+    "use": "Drew the pictures of the whale song.",
+    "licence": "MIT-CMU",
+    "packages": [
+      "PIL"
+    ]
+  },
+  {
+    "for": "all",
+    "kind": "code",
+    "by": "The FFmpeg developers",
+    "title": "FFmpeg",
+    "url": "https://ffmpeg.org",
+    "use": "Converted the whale song to MP3.",
+    "licence": "LGPL 2.1 or later",
+    "packages": [
+      "ffmpeg"
+    ]
+  }
+]

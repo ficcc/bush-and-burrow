@@ -1,0 +1,83 @@
+import AxeBuilder from '@axe-core/playwright';
+import { type Page } from '@playwright/test';
+
+export const PAGES = ['index.html', 'thanks.html'];
+
+/** Opens a page, asks for every picture without scrolling to it, and waits until all of it is there. */
+export async function openAll(page: Page, file: string): Promise<void> {
+  await page.goto(`/${file}`);
+  await page.evaluate(async () => {
+    for (const img of document.images) img.loading = 'eager';
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((img) => img.decode()));
+    // The animals need not be waited for: this puts them where they come to rest.
+    for (const a of document.getAnimations()) a.finish();
+  });
+}
+
+/** Everything that goes wrong on the page from now on. */
+export function problemsOn(page: Page): string[] {
+  const problems: string[] = [];
+  page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) problems.push(m.text()); });
+  page.on('pageerror', (e) => problems.push(e.message));
+  return problems;
+}
+
+/** The accessibility problems on the page. */
+export const shutOut = async (page: Page): Promise<string[]> => (await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
+
+/** Where everything is on the page. */
+export const places = (page: Page, selector: string) => page.evaluate((selector) => [...document.querySelectorAll(selector)]
+  .map((e) => { const b = e.getBoundingClientRect(); return `${e.id || e.className || e.tagName}: ${[b.x, b.y + scrollY, b.width, b.height].map(Math.round).join(' ')}`; }), selector);
+export const PARTS = '#menu a, #intro > *, .strip, .place, .animal, .words, .words > *, h1, h2, h3, .story > *, .games li, .games img, .fact, .fact > *, .thanks li, .thanks li > *';
+
+/** Which words are on top of each other, outside the screen, or make the page scroll sideways. */
+export const stray = (page: Page) => page.evaluate(() => {
+  const found: string[] = [];
+  const name = (e: Element) => `${e.tagName} ${e.textContent.trim().slice(0, 24)}`;
+  // The button of a strip reaches over all of it, but its words do not.
+  const parts = [...document.querySelectorAll('#menu a, h1, h2, h3, p, .go, .games a, .read li')].map((e) => { const range = document.createRange(); range.selectNodeContents(e); return { e, b: range.getBoundingClientRect() }; });
+  for (const [i, { e: a, b: A }] of parts.entries()) {
+    if (A.left < 0 || A.right > innerWidth + 1) found.push(`${name(a)} sticks out`);
+    for (const { e: b, b: B } of parts.slice(i + 1)) if (!a.contains(b) && Math.min(A.right, B.right) - Math.max(A.left, B.left) > 2 && Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > 2) found.push(`${name(a)} overlaps ${name(b)}`);
+  }
+  if (new Set([...document.querySelectorAll('#menu a')].map((a) => Math.round(a.getBoundingClientRect().top))).size !== 1) found.push('the menu wraps');
+  if (document.documentElement.scrollWidth > innerWidth) found.push('the page scrolls sideways');
+  return found;
+});
+
+/** The words on the screen that are too hard to read against what is really drawn behind them. */
+export async function faint(page: Page, blank: Page): Promise<{ looked: number; found: string[] }> {
+  const words = await page.evaluate(() => [...document.querySelectorAll('#menu a, h1, h2, h3, p, .go, .games a, .read a, .thanks a')].flatMap((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const style = getComputedStyle(el);
+    // Line by line: a long text has room beside its last line.
+    return [...range.getClientRects()].filter((b) => b.width >= 4 && b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight)
+      .map(({ left, top, right, bottom }) => ({ name: el.textContent.trim().slice(0, 30), left, top, right, bottom, colour: style.color.match(/[\d.]+/g)!.map(Number), need: parseFloat(style.fontSize) >= 24 ? 3 : 4.5 }));
+  }));
+  const hide = await page.addStyleTag({ content: '* { color: transparent !important; text-decoration: none !important; transition: none !important; }' });
+  const shot = (await page.screenshot()).toString('base64');
+  await hide.evaluate((el) => { (el as Element).remove(); });
+  const found = await blank.evaluate(async ({ words, shot, wide }) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${shot}`;
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    [canvas.width, canvas.height] = [img.width, img.height];
+    const g = canvas.getContext('2d', { willReadFrequently: true })!;
+    g.drawImage(img, 0, 0);
+    const k = img.width / wide;
+    const light = (rgb: ArrayLike<number>) => { let sum = 0; for (let i = 0; i < 3; i++) { const v = rgb[i]! / 255; sum += [0.2126, 0.7152, 0.0722][i]! * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); } return sum; };
+    return words.flatMap((w) => {
+      const own = light(w.colour);
+      const { data } = g.getImageData(w.left * k, w.top * k, Math.max(1, (w.right - w.left) * k), Math.max(1, (w.bottom - w.top) * k));
+      const all: number[] = [];
+      for (let i = 0; i < data.length; i += 16) { const back = light(data.subarray(i, i + 3)); all.push((Math.max(own, back) + 0.05) / (Math.min(own, back) + 0.05)); }
+      // A few stray dots do not hide a word.
+      const low = all.sort((a, b) => a - b)[Math.floor(all.length * 0.02)]!;
+      return low < w.need ? [`${w.name}: ${low.toFixed(2)}`] : [];
+    });
+  }, { words, shot, wide: page.viewportSize()!.width });
+  return { looked: words.length, found };
+}

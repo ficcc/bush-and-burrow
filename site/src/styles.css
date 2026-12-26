@@ -1,0 +1,50 @@
+@import "@fontsource/source-serif-4/latin-400.css";
+@import "@fontsource/source-sans-3/latin-400.css";
+@import "@fontsource/source-sans-3/latin-600.css";
+
+/* What stands in for our letters until they arrive, made as wide as they are so that nothing jumps. */
+@font-face { font-family: "Sans until then"; src: local("Segoe UI"), local("Roboto"), local("Helvetica Neue"), local("Arial"); size-adjust: 93.5%; }
+@font-face { font-family: "Sans until then"; font-weight: 600; src: local("Segoe UI Semibold"), local("Roboto Medium"), local("Helvetica Neue Medium"), local("Arial Bold"); size-adjust: 93%; }
+@font-face { font-family: "Serif until then"; src: local("Georgia"); size-adjust: 107%; }
+
+:root {
+  --deep: #05181e; --text: #faf0e6; --quiet: #c9d6d6; --rule: #1f4a55; --mark: #ffb27a;
+  --serif: "Source Serif 4", "Serif until then", Georgia, serif; --sans: "Source Sans 3", "Sans until then", "Segoe UI", system-ui, sans-serif;
+  --edge: clamp(16px, 4vw, 64px); --menu: 52px;
+  /* A hundredth of the screen's height while a phone's address bar shows. Browsers from 2022 may not know it. */
+  --sv: 1vh;
+}
+@supports (height: 1svh) { :root { --sv: 1svh; } }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--deep); }
+body { font: 400 18px/1.45 var(--sans); color: var(--text); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+a { color: var(--mark); text-underline-offset: 3px; }
+.small { font-size: 16px; color: var(--quiet); }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+
+.go {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 12px 20px; border-radius: 10px;
+  font: 600 18px/1.2 var(--sans); text-decoration: none; background: var(--mark); color: #2b1206;
+}
+
+#menu { display: flex; gap: 0 clamp(16px, 2.4vw, 32px); padding: 0 var(--edge); height: var(--menu); align-items: center; }
+#menu a { flex: none; padding: 12px 0; color: var(--text); text-decoration: none; }
+#menu a:hover { text-decoration: underline; }
+#menu a[aria-current] { box-shadow: inset 0 -2px var(--mark); }
+/* A small mark on every link that leaves our sites. */
+a[href^="http"]:not([href^="https://ficcc.github.io/"])::after { content: "\2197\fe0e"; content: "\2197\fe0e" / " opens another site"; font: 400 .8em/1 var(--sans); padding-left: .2em; }
+
+.band { padding: 24px var(--edge) 72px; }
+.band > h1 { font-size: clamp(34px, 4.4vw, 58px); }
+.band h2 { font-size: clamp(28px, 3vw, 42px); margin: 56px 0 18px; }
+.band > section { scroll-margin-top: 0; }
+.band > p { max-width: 64ch; margin-top: 12px; }
+
+/* One row for each of those we thank: who on the left, what on the right. */
+.band section h3 { font-size: 24px; margin: 36px 0 12px; }
+.thanks { padding: 0; list-style: none; }
+.thanks li { display: grid; grid-template-columns: minmax(200px, 3fr) 6fr; gap: 4px 48px; padding: 14px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.thanks .by { font-weight: 600; }
+.thanks p { max-width: 68ch; }
+@media (max-width: 760px) { body { font-size: 17px; } .thanks li { grid-template-columns: minmax(0, 1fr); } }

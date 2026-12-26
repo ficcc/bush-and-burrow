@@ -1,0 +1,15 @@
+[
+  { "url": "https://ficcc.github.io/", "why": "Our own sites." },
+  { "url": "https://github.com/ficcc/", "why": "Our own code." },
+  { "url": "https://creativecommons.org/", "why": "A licence. It is named beside the work it is for." },
+  { "url": "https://www.inaturalist.org/pages/help", "why": "Explains the licences of the reports. The reports are credited." },
+  { "url": "https://www.naturalearthdata.com/about/terms-of-use/", "why": "The terms of the coastlines. The coastlines are credited." },
+  { "url": "https://doi.org/10.6084/m9.figshare.33127232.v1", "why": "The data of the platypus study. The site does not use it: no permission has been given." },
+  { "url": "https://www.inaturalist.org/observations", "why": "The start of the address of one report. The reports are credited." },
+  { "url": "https://api.inaturalist.org/", "why": "Where the reports are read from. The reports are credited." },
+  { "url": "https://happywhale.com/encounter", "why": "The start of the address of one report. The reports are credited." },
+  { "url": "https://api.gbif.org/", "why": "Where the Happywhale reports and the whale paths are read from. Both are credited." },
+  { "url": "https://services1.arcgis.com/gtRkYQyUQLMTM1uS/arcgis/rest/services/biologically_important_areas_for_protected_marine_species", "why": "Where the biologically important areas are read from. They are credited." },
+  { "url": "http://www.adobe.com/", "why": "Part of the licence of the letters. The people who drew them are credited." },
+  { "url": "http://www.w3.org/", "why": "Says what kind of file a drawing is." }
+]

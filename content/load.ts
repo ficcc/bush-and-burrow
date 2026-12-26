@@ -1,0 +1,64 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+/** One of the sister sites. A new animal needs an entry here, its pictures, and its credits. */
+export interface Animal {
+  id: string;
+  /** Where it lives. Decides the colours of its strip on the front page. */
+  home: 'land' | 'pond' | 'sea';
+  kind: string;
+  title: string;
+  /** The one line under its title. */
+  line: string;
+  meet: string;
+  /** What its picture shows, for people who cannot see it. */
+  picture: string;
+  /** The landscape of its strip: a picture for wide and one for tall screens. Without one, the strip is plain water. */
+  place: string | null;
+  /** The animal by itself, when it is not already in the landscape. */
+  cutout: string | null;
+  about: string;
+  /** Its site, and pages on it. The empty one is its front page. */
+  address: string;
+  story: string;
+  sources: string;
+  pages: string[];
+  repository: string;
+  games: { name: string; to: string; picture: string }[];
+}
+
+export const KINDS = {
+  shown: 'What the site shows or plays',
+  study: 'Studies',
+  page: 'Governments, museums and groups',
+  news: 'Reporters',
+  letters: 'Letters',
+  code: 'Code that others wrote',
+} as const;
+
+/** Someone whose work we used. */
+export interface Credit {
+  /** The site it is for. `all` is for every site. */
+  for: string;
+  kind: keyof typeof KINDS;
+  /** Who made it, as they say it themselves. An organisation when no person is named. */
+  by: string;
+  year?: number;
+  title: string;
+  url: string;
+  /** Other addresses of the same work, or of the people who made it, that the sites also name. */
+  also?: string[];
+  use: string;
+  licence?: string;
+  licenceUrl?: string;
+  /** The names in the package.json of a site that belong to it. */
+  packages?: string[];
+}
+/** An address in one of the sites that is no one's work we used, and why. */
+export interface LeftOut { url: string; why: string }
+
+const content = <T>(name: string): T => JSON.parse(readFileSync(fileURLToPath(new URL(`./${name}.json`, import.meta.url)), 'utf8')) as T;
+export const SITE = content<{ name: string; address: string; repository: string }>('site');
+export const ANIMALS = content<Animal[]>('animals');
+export const CREDITS = content<Credit[]>('credits');
+export const LEFT_OUT = content<LeftOut[]>('left-out');

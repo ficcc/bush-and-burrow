@@ -1,0 +1,71 @@
+[
+  {
+    "id": "wombat",
+    "home": "land",
+    "kind": "northern hairy-nosed wombat",
+    "title": "The wombat who moved in",
+    "line": "Once, only 35 of his kind were left.",
+    "meet": "Meet the wombat",
+    "picture": "A grey wombat on red earth at dusk, with gum trees behind it",
+    "place": "land",
+    "cutout": null,
+    "about": "In the early 1980s only 35 northern hairy-nosed wombats were left, all in one place. Later some of them got a second home. In 2016 a new male was moved there. One night he went into nine burrows.",
+    "address": "https://ficcc.github.io/wombat-australia/",
+    "story": "story.html",
+    "sources": "sources.html",
+    "pages": ["", "story.html", "sources.html"],
+    "repository": "https://github.com/ficcc/wombat-australia",
+    "games": [
+      { "name": "Dig a burrow", "to": "story.html#dig", "picture": "dig.webp" },
+      { "name": "Beat the sunrise", "to": "story.html#visit", "picture": "visit.webp" },
+      { "name": "Watch the videos", "to": "story.html#watch", "picture": "watch.webp" },
+      { "name": "Find the father", "to": "story.html#father", "picture": "father.webp" }
+    ]
+  },
+  {
+    "id": "platypus",
+    "home": "pond",
+    "kind": "platypus",
+    "title": "The platypus who went home",
+    "line": "Rescued from a drought. Then came the rain.",
+    "meet": "Meet the platypus",
+    "picture": "A brown platypus swimming over the stones of a pond",
+    "place": "pond",
+    "cutout": "platypus.webp",
+    "about": "One dry summer the ponds at Tidbinbilla were drying up, and seven platypuses were taken to a zoo in Sydney. When the rain came back, one of them went home with a tag. Then one day the tag went quiet.",
+    "address": "https://ficcc.github.io/platypus-australia/",
+    "story": "story.html",
+    "sources": "sources.html",
+    "pages": ["", "story.html", "sources.html"],
+    "repository": "https://github.com/ficcc/platypus-australia",
+    "games": [
+      { "name": "Hunt in the dark", "to": "story.html#hunt", "picture": "hunt.webp" },
+      { "name": "Fill the pond", "to": "story.html#fill", "picture": "fill.webp" },
+      { "name": "Hear his first ping", "to": "story.html#ping", "picture": "ping.webp" },
+      { "name": "Spot the platypus", "to": "story.html#spot", "picture": "spot.webp" }
+    ]
+  },
+  {
+    "id": "whale",
+    "home": "sea",
+    "kind": "humpback whale",
+    "title": "One whale’s journey",
+    "line": "About 6,200 km, to the far south.",
+    "meet": "Meet the whale",
+    "picture": "A blue-grey humpback whale swimming under water",
+    "place": null,
+    "cutout": "whale.webp",
+    "about": "Scientists gave a humpback whale a tag off Queensland, and followed it for 106 days, all the way to Antarctic waters. You can also see on a map where people are spotting whales around Australia now.",
+    "address": "https://ficcc.github.io/humpbacks-australia/",
+    "story": "journey.html",
+    "sources": "research.html",
+    "pages": ["", "journey.html", "song.html", "forecast.html", "map.html", "whales.html", "research.html"],
+    "repository": "https://github.com/ficcc/humpbacks-australia",
+    "games": [
+      { "name": "Race the whale", "to": "journey.html#race", "picture": "race.webp" },
+      { "name": "Trap some krill", "to": "journey.html#lunch", "picture": "lunch.webp" },
+      { "name": "The travelling song", "to": "song.html", "picture": "song.webp" },
+      { "name": "Match the tails", "to": "journey.html#tails", "picture": "tails.webp" }
+    ]
+  }
+]
