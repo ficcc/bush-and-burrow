@@ -4,21 +4,17 @@ import { fileURLToPath } from 'node:url';
 /** One of the sister sites. A new animal needs an entry here, its pictures, and its credits. */
 export interface Animal {
   id: string;
-  /** Where it lives. Decides the colours of its strip on the front page. */
+  /** Where it lives. Decides the colours of its scene on the front page. */
   home: 'land' | 'pond' | 'sea';
   kind: string;
   /** As it is called in a list of all the animals: “a wombat”. */
   called: string;
   title: string;
-  /** The one line under its title. */
-  line: string;
   meet: string;
   /** What its picture shows, for people who cannot see it. */
   picture: string;
-  /** The landscape of its strip: a picture for wide and one for tall screens. Without one, the strip is plain water. */
-  place: string | null;
-  /** The animal by itself, when it is not already in the landscape. */
-  cutout: string | null;
+  /** Whether it stands on the ground. Then its picture is as wide as the scene and has the ground in it, so that the two move together. Otherwise it swims or flies by itself. */
+  stands: boolean;
   about: string;
   /** Its site, and pages on it. The empty one is its front page. */
   address: string;

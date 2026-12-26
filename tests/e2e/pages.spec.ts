@@ -14,51 +14,128 @@ for (const [width, height] of SCREENS) {
   });
 }
 
+for (const [width, height] of [[375, 812], [768, 1024], [812, 375], [1024, 768], [1280, 800], [1920, 1080]] as const) {
+  test(`at ${width} by ${height} every scene is built the same way`, async ({ page, isMobile }) => {
+    test.skip(isMobile !== width < 900, 'the other project looks at this size');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height });
+    await openAll(page, 'index.html');
+    const built = await page.locator('.scene').evaluateAll((scenes) => scenes.map((scene) => {
+      /** Where a part is, and how far above the bottom of the scene, or of its picture. */
+      const at = (part: string, from: Element = scene.querySelector('.view')!) => { const b = scene.querySelector(part)!.getBoundingClientRect(); return { left: Math.round(b.left), width: Math.round(b.width), above: Math.round(from.getBoundingClientRect().bottom - b.bottom) }; };
+      return { parts: [...scene.children, ...scene.querySelectorAll('.words > *, .play > *, .ways a')].map((e) => `${e.tagName} ${e.className}`), words: at('h2').left, play: at('.play', scene), far: at('.far'), near: at('.near'), games: scene.querySelectorAll('.games li').length };
+    }));
+    expect(built).toHaveLength(ANIMALS.length);
+    for (const one of built.slice(1)) expect(one).toEqual(built[0]);
+    // An animal that is a picture by itself is in the same place in every scene.
+    const free = await page.locator('.animal').evaluateAll((all) => all.map((e) => { const b = e.getBoundingClientRect(); return [b.left, b.width].map(Math.round); }));
+    for (const one of free) expect(one).toEqual(free[0]);
+    // Everything on the right starts at one line, on both pages.
+    const lines = () => page.locator('.fact > div, .thanks li > div').evaluateAll((all) => [...new Set(all.map((e) => Math.round(e.getBoundingClientRect().left)))]);
+    const own = await lines();
+    expect(own).toHaveLength(1);
+    await openAll(page, 'thanks.html');
+    expect(await lines()).toEqual(own);
+  });
+}
+
+for (const [width, height] of [[375, 812], [1280, 800]] as const) {
+  test(`at ${width} by ${height} what is far away lags behind, and what is close by hurries past, at the same speed in every scene`, async ({ page, isMobile }) => {
+    test.skip(isMobile !== width < 900, 'the other project looks at this size');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setViewportSize({ width, height });
+    await openAll(page, 'index.html');
+    const moved: Record<string, number[]>[] = [];
+    for (const { id } of ANIMALS) {
+      /** Where the pictures are in their scene, when its top is this far down the screen. */
+      const at = (down: number) => page.evaluate(async ({ id, down }) => {
+        const scene = document.getElementById(id)!;
+        scrollTo({ top: scene.getBoundingClientRect().top + scrollY - down, behavior: 'instant' });
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        const { left, top } = scene.getBoundingClientRect();
+        return Object.fromEntries(['far', 'ground', 'animal', 'near'].flatMap((c) => { const e = scene.querySelector(`.${c}`); if (!e) return []; const b = e.getBoundingClientRect(); return [[c, [b.left - left, b.top - top]]]; })) as Record<string, [number, number]>;
+      }, { id, down });
+      const [from, to] = [await at(height * 0.5), await at(-height * 0.2)];
+      moved.push(Object.fromEntries(Object.keys(from).map((c) => [c, [0, 1].map((k) => to[c]![k]! - from[c]![k]!)])));
+    }
+    // The scenes are not exactly equally high on a phone, so neither are the speeds.
+    const same = (part: string, k: number) => { const all = moved.flatMap((m) => (m[part] ? [m[part][k]!] : [])); expect(Math.max(...all) - Math.min(...all), part).toBeLessThan(4); return all; };
+    for (const by of same('far', 1)) expect(by).toBeGreaterThan(20);
+    for (const by of same('near', 1)) expect(by).toBeLessThan(-20);
+    for (const by of same('animal', 0)) expect(by).toBeGreaterThan(8);
+    // What stands on the ground never slides over it.
+    for (const by of moved.flatMap((m) => m.ground ?? [])) expect(Math.abs(by)).toBeLessThan(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
+test('the pictures fill their scenes wherever they have moved to', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const [width, height] of isMobile ? [[320, 568], [375, 812], [768, 1024], [812, 375]] as const : [[1024, 768], [1280, 800], [2560, 1300]] as const) {
+    await page.setViewportSize({ width, height });
+    await openAll(page, 'index.html');
+    const gaps = await page.evaluate(async () => {
+      const found: string[] = [];
+      for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 3) {
+        scrollTo({ top: y, behavior: 'instant' });
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        for (const view of document.querySelectorAll('.view')) {
+          const V = view.getBoundingClientRect();
+          if (V.bottom < 0 || V.top > innerHeight) continue;
+          // Below its top half the far picture may leave room: the ground, or the shade, is there.
+          const F = view.querySelector('.far')!.getBoundingClientRect();
+          if (F.top > V.top + 1 || F.left > V.left + 1 || F.right < V.right - 1 || F.bottom < V.bottom - 1) found.push(`${view.parentElement!.id} at ${Math.round(y)}`);
+        }
+      }
+      return found;
+    });
+    expect(gaps, `${width}`).toEqual([]);
+  }
+});
+
 for (const animals of [5, 9]) {
   test(`there is room for ${animals} animals`, async ({ page, isMobile }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const [width, height] of isMobile ? [[320, 568], [375, 812], [600, 960]] as const : [[1024, 768], [1280, 800], [2560, 1300]] as const) {
       await page.setViewportSize({ width, height });
       await openAll(page, 'index.html');
-      const before = await places(page, '.strip');
       // The page with the platypus and the whale again and again.
       await page.evaluate((animals) => {
-        for (const kind of ['.strip', '.story']) {
+        for (const kind of ['.doors li', '.scene']) {
           const [, ...others] = document.querySelectorAll(kind);
           for (let i = 3; i < animals; i++) others[0]!.parentElement!.append(others[i % 2]!.cloneNode(true));
         }
       }, animals);
-      expect(await page.locator('.strip').count()).toBe(animals);
+      expect(await page.locator('.scene').count()).toBe(animals);
+      expect(await page.locator('.doors li').count()).toBe(animals);
       expect(await stray(page), `${width}`).toEqual([]);
-      const heights = await page.locator('.strip').evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().height)));
-      // The first one still has its name and its animal, and none is too low for its words and its picture.
-      expect(heights[0], `${width}`).toBeGreaterThanOrEqual(Math.min(380, Number(before[0]!.split(' ').pop())));
-      expect(Math.min(...heights), `${width}`).toBeGreaterThanOrEqual(185);
+      const wide = await page.locator('.doors li').evaluateAll((all) => [...new Set(all.map((e) => Math.round(e.getBoundingClientRect().width)))]);
+      expect(Math.max(...wide) - Math.min(...wide), `${width}`).toBeLessThanOrEqual(1);
     }
   });
 }
 
-test('the first screen has the name of the site, and every animal can be met from it', async ({ page, isMobile }) => {
+test('the first screen has the name of the site and a door to every animal', async ({ page }) => {
   await openAll(page, 'index.html');
   await expect(page.getByRole('heading', { level: 1, name: 'Australian Animal Stories' })).toBeInViewport({ ratio: 1 });
-  for (const { meet, address, picture } of ANIMALS) {
-    const go = page.getByRole('link', { name: meet, exact: true });
-    await expect(go).toHaveAttribute('href', address);
-    await expect(page.getByRole('img', { name: picture })).toBeVisible();
-    // A computer shows all of them at once. A phone shows the first, and scrolls to the others.
-    if (!isMobile || meet === ANIMALS[0]!.meet) await expect(go).toBeInViewport({ ratio: 1 });
+  for (const { id, title, meet, address, picture } of ANIMALS) {
+    const door = page.locator('.doors').getByRole('link', { name: meet.replace(/^Meet (the )?/, '') });
+    await expect(door).toBeInViewport({ ratio: 1 });
+    await door.click();
+    await expect(page.getByRole('heading', { level: 2, name: title })).toBeInViewport({ ratio: 1 });
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    await expect(page.getByRole('img', { name: picture })).toBeInViewport();
+    await expect(page.getByRole('link', { name: meet, exact: true })).toHaveAttribute('href', address);
+    await page.evaluate(() => { scrollTo({ top: 0, behavior: 'instant' }); });
   }
 });
 
 test('a tap on an animal opens its site', async ({ page, isMobile }) => {
   await sisters(page);
-  for (const { address, picture } of ANIMALS) {
-    await openAll(page, 'index.html');
-    const animal = page.getByRole('img', { name: picture });
-    await animal.scrollIntoViewIfNeeded();
-    const { x, y, width, height } = (await animal.boundingBox())!;
-    // Where the animal is in its picture: the wombat stands on the right of a wide one.
-    const at = [x + width * (picture.includes('wombat') && !isMobile ? 0.7 : 0.5), y + height * 0.5] as const;
+  for (const { id, address } of ANIMALS) {
+    await openAll(page, `index.html#${id}`);
+    const { x, y, width } = (await page.locator(`#${id}`).boundingBox())!;
+    const at = isMobile ? [x + width * 0.5, y + width * 0.42] as const : [x + width * 0.74, y + 330] as const;
     await (isMobile ? page.touchscreen.tap(...at) : page.mouse.click(...at));
     await expect(page).toHaveURL(address);
   }
@@ -97,8 +174,8 @@ test('no page asks another site for anything, stores anything or goes wrong', as
   await page.getByRole('link', { name: 'See everyone we thank' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Thank you' })).toBeVisible();
   await openAll(page, 'thanks.html');
-  await page.locator('#menu').getByRole('link', { name: 'Stories' }).click();
-  await expect(page.locator('#stories h2')).toBeInViewport();
+  await page.locator('#menu').getByRole('link', { name: 'The animals' }).click();
+  await expect(page.locator('.scene h2').first()).toBeInViewport();
   await page.waitForLoadState('networkidle');
   expect(outside).toEqual([]);
   expect(problems).toEqual([]);
@@ -114,10 +191,10 @@ test('nothing shuts out people who use a screen reader', async ({ page }) => {
 });
 
 for (const [width, height] of [[320, 740], [375, 812], [430, 932], [520, 900], [600, 960], [768, 1024], [1024, 768], [1280, 800], [1920, 1080], [2560, 1300]] as const) {
-  test(`at ${width} by ${height} every word can be read against what is behind it`, async ({ page, context, isMobile }) => {
+  for (const motion of ['reduce', 'no-preference'] as const) test(`at ${width} by ${height} every word can be read against what is behind it${motion === 'reduce' ? '' : ', while that moves'}`, async ({ page, context, isMobile }) => {
     test.skip(isMobile !== width < 900, 'the other project looks at this size');
     const blank = await context.newPage();
-    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.emulateMedia({ reducedMotion: motion });
     await page.setViewportSize({ width, height });
     await openAll(page, 'index.html');
     const long = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -132,17 +209,17 @@ for (const [width, height] of [[320, 740], [375, 812], [430, 932], [520, 900], [
   });
 }
 
-test('the animals swim in once, and do not move for people who asked for less motion', async ({ page }) => {
+test('nothing moves by itself, and nothing moves at all for people who asked for less motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/index.html');
-  const moving = () => page.evaluate(() => document.getAnimations().map((a) => a.effect!.getComputedTiming().iterations));
-  expect(await moving()).toEqual([1, 1]);
-  await openAll(page, 'index.html');
-  const after = await places(page, '.animal');
+  const moving = () => page.evaluate(() => document.getAnimations().map((a) => a.timeline === document.timeline));
+  // Only scrolling moves the pictures, not time.
+  const all = await moving();
+  expect(all.length).toBeGreaterThan(ANIMALS.length * 2);
+  expect(all).not.toContain(true);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/index.html');
   expect(await moving()).toEqual([]);
-  expect(await places(page, '.animal')).toEqual(after);
 });
 
 test('in a browser from 2022 every page looks the same', async ({ page, context }) => {
@@ -154,10 +231,14 @@ test('in a browser from 2022 every page looks the same', async ({ page, context 
     const css = (await got.text())
       // iPhones and iPads before iOS 16.4, then before iOS 16.
       .replace(/@media[^{]*[<>][^{]*\{/g, '@media not all{').replace(/(overflow(?:-[xy])?):clip/g, '$1:unknown')
+      // No scrolling pictures before Chrome 115 and Safari 26.
+      .replace(/@supports \(animation-timeline/g, '@supports (unknown')
       // Chrome before version 108, and before version 104. Firefox before version 121. Browsers before 2024.
       .replace(/(\d)([sld])vh/g, '$1unknown').replace(/([;{])(translate|rotate|scale):/g, '$1unknown:').replaceAll(':has(', ':unknown(').replace(/text-wrap:balance/g, 'text-wrap:unknown');
     await route.fulfill({ response: got, body: css });
   });
+  // They see the pictures where they are for people who want less motion.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const file of PAGES) {
     const seen: string[][] = [];
     for (const one of [page, old]) {

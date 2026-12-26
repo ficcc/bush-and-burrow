@@ -9,10 +9,10 @@ const words = (html: string) => html.replace(/<(script|style|svg)[\s\S]*?<\/\1>/
 const pages = PAGES.map((page) => words(fillPage(readFileSync(`site/${page}`, 'utf8'), page, { site: SITE, animals: ANIMALS, credits: CREDITS })));
 const NUMBERS: Record<string, string> = { one: '1', seven: '7', nine: '9' };
 
-test.each(ANIMALS)('every number about the $id is one that its site gives', ({ id, line, about }) => {
+test.each(ANIMALS)('every number about the $id is one that its site gives', ({ id, about }) => {
   const { files, read } = sister(id);
   const site = files.filter((f) => /^(site\/[\w-]+\.html|content\/.*\.json|site\/src\/.*\.ts)$/.test(f)).map((f) => words(read(f))).join(' ').toLowerCase();
-  const given = `${line} ${about}`.match(/\d[\d,]*|\b(seven|nine)\b/g) ?? [];
+  const given = about.match(/\d[\d,]*|\b(seven|nine)\b/g) ?? [];
   expect(given.length).toBeGreaterThan(0);
   for (const n of given) expect([n, n.replace(',', ''), NUMBERS[n] ?? n].some((one) => new RegExp(`(?<![\\d,])${one}(?![\\d,]\\d)`).test(site)), n).toBe(true);
 });
@@ -46,8 +46,7 @@ test('the README names every animal', () => {
 });
 
 test('the words are plain and few', () => {
-  for (const { title, line, about } of ANIMALS) {
-    expect(line.length, title).toBeLessThanOrEqual(48);
+  for (const { title, about } of ANIMALS) {
     expect(about.length, title).toBeLessThanOrEqual(240);
     for (const sentence of about.split(/(?<=\.) /)) expect(sentence.split(' ').length, sentence).toBeLessThanOrEqual(24);
   }

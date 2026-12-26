@@ -5,17 +5,24 @@ export interface Given { site: { name: string; address: string; repository: stri
 const LETTERS: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const plain = (text: string): string => text.replace(/[&<>"]/g, (c) => LETTERS[c]!);
 const link = (url: string, words: string, more = ''): string => `<a${more} href="${plain(url)}">${plain(words)}</a>`;
-const short = (animal: Animal): string => animal.meet.replace('Meet ', '');
+const capital = (words: string): string => words[0]!.toUpperCase() + words.slice(1);
 const PICTURES = './src/pictures';
 
-/** One layer of the big picture: a landscape, the animal in it, and the way to its site. The first one also holds the name of this site. */
-function strip(animal: Animal, i: number, intro: string): string {
-  const { home, place, cutout, picture, title, line, meet, address } = animal;
-  // The first picture is the largest thing on the page, so it is asked for at once.
-  const first = i === 0 ? ' fetchpriority="high"' : '';
-  const land = place && `<picture><source media="(max-width: 520px)" srcset="${PICTURES}/${place}-tall.webp"><img class="place" src="${PICTURES}/${place}-wide.webp" alt="${cutout ? '' : plain(picture)}"${first}></picture>`;
-  const alone = cutout && `<img class="animal" src="${PICTURES}/${cutout}" alt="${plain(picture)}">`;
-  return `<div class="strip ${home}"><div class="view">${land ?? ''}${alone ?? ''}</div>${i === 0 ? intro : ''}<div class="words"><h2>${plain(title)}</h2><p>${plain(line)}</p>${link(address, meet, ' class="go"')}</div></div>`;
+/** A picture for wide screens and one for upright ones. */
+const both = (name: string, className: string, alt: string, more: string): string => `<picture><source media="(max-width: 599px), (max-width: 1100px) and (orientation: portrait)" srcset="${PICTURES}/${name}-tall.webp"><img class="${className}" src="${PICTURES}/${name}-wide.webp" alt="${plain(alt)}"${more}></picture>`;
+
+/** The way to a scene, on the first screen. */
+const door = ({ id, home, meet }: Animal): string => `<li class="${home}"><img src="${PICTURES}/${id}.webp" alt=""><a href="#${id}">${plain(capital(meet.replace(/^Meet (the )?/, '')))}</a></li>`;
+
+/** The scene of an animal. Every scene has the same parts in the same places: far away, the animal, close by, and in front of them the words and the games. */
+function scene({ id, home, title, about, meet, picture, stands, address, story, sources, games }: Animal, i: number): string {
+  // The top of the first scene shows on the first screen, so it is asked for at once.
+  const later = i > 0 ? ' loading="lazy"' : '';
+  const animal = stands ? both(id, 'ground', picture, later) : `<img class="animal" src="${PICTURES}/${id}.webp" alt="${plain(picture)}"${later}>`;
+  return `<article class="scene ${home}" id="${id}"><div class="view">${both(`${id}-far`, 'far', '', later)}${animal}<img class="near" src="${PICTURES}/${id}-near.webp" alt="" loading="lazy"></div>`
+    + `<div class="words"><h2>${plain(title)}</h2><p>${plain(about)}</p><p class="ways">${link(address, meet, ' class="go"')} ${link(address + story, 'Read the story')} ${link(address + sources, 'Where every fact comes from')}</p></div>`
+    + (games.length > 0 ? `<div class="play"><h3>Games on the way</h3><ul class="games">${games.map((g) => `<li><img src="${PICTURES}/games/${g.picture}" alt="" width="480" height="300" loading="lazy">${link(address + g.to, g.name)}</li>`).join('')}</ul></div>` : '')
+    + '</article>';
 }
 
 const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
@@ -23,12 +30,8 @@ const everyone = (animals: Animal[]): string => animals.map((a) => a.called).joi
 /** Puts how many animals there are, and which, where a page says {three}, {Three} or {animals}. */
 const countIn = (html: string, animals: Animal[]): string => {
   const number = NUMBERS[animals.length] ?? String(animals.length);
-  return html.replaceAll('{three}', number).replaceAll('{Three}', number[0]!.toUpperCase() + number.slice(1)).replaceAll('{animals}', plain(everyone(animals)));
+  return html.replaceAll('{three}', number).replaceAll('{Three}', capital(number)).replaceAll('{animals}', plain(everyone(animals)));
 };
-
-const story = (animal: Animal): string => `<article class="story ${animal.home}" id="${animal.id}"><div><h3>${plain(short(animal).replace(/^t/, 'T'))}</h3><p>${plain(animal.about)}</p><p class="ways">${link(animal.address + animal.story, 'Read the story')} ${link(animal.address + animal.sources, 'Where every fact comes from')}</p></div>`
-  + (animal.games.length > 0 ? `<ul class="games">${animal.games.map((g) => `<li><img src="${PICTURES}/games/${g.picture}" alt="" width="480" height="300" loading="lazy">${link(animal.address + g.to, g.name)}</li>`).join('')}</ul>` : '')
-  + '</article>';
 
 const repository = (url: string, what: string): string => `<li>${link(url, url.replace('https://', ''))} <span class="small">${plain(what)}</span></li>`;
 
@@ -65,7 +68,7 @@ function head(html: string, page: string, { site, animals }: Given): string {
     `<meta property="og:image" content="${site.address}share.jpg">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
-    `<meta property="og:image:alt" content="${plain(site.name)}: ${plain(everyone(animals))}, one above the other">`,
+    `<meta property="og:image:alt" content="${plain(site.name)}: ${plain(everyone(animals))}, side by side">`,
     '<meta name="twitter:card" content="summary_large_image">',
     ...(page === 'index.html' ? [`<script type="application/ld+json">${JSON.stringify(about).replaceAll('<', '\\u003c')}</script>`] : []),
   ].join('\n');
@@ -77,8 +80,8 @@ export function fillPage(html: string, page: string, given: Given): string {
   const counted = countIn(html, animals);
   return counted
     .replace('<!-- head -->', () => head(counted, page, given))
-    .replace(/<div data-strips>(.*?)<\/div data-strips>/s, (_, intro: string) => animals.map((a, i) => strip(a, i, intro.trim())).join('\n'))
-    .replace('<div data-stories></div>', () => animals.map(story).join('\n'))
+    .replace('<ul data-doors></ul>', () => `<ul class="doors">${animals.map(door).join('')}</ul>`)
+    .replace('<div data-scenes></div>', () => animals.map(scene).join('\n'))
     .replace('<ul data-repositories></ul>', () => `<ul class="read">${animals.map((a) => repository(a.repository, a.title)).join('')}${repository(site.repository, 'This front page')}</ul>`)
     .replace('<div data-credits></div>', () => [...animals.map((a) => ({ id: a.id, name: a.title, of: credits.filter((c) => c.for === a.id) })), { id: 'every-site', name: 'All the sites', of: credits.filter((c) => c.for === 'all') }]
       .map(({ id, name, of }) => `<section id="${id}"><h2>${plain(name)}</h2>${creditsOf(of)}</section>`).join('\n'));

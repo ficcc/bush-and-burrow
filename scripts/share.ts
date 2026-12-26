@@ -13,7 +13,7 @@ const [page, icon] = await Promise.all([
 ]);
 await page.goto('http://localhost:4199/');
 // Only what a small picture can show: the name and the three animals.
-await page.addStyleTag({ content: '#menu, .words > *, #intro p { visibility: hidden; } #slice { height: 525px; min-height: 0; grid-template-rows: 235px 145px 145px; grid-auto-rows: 145px; } .strip:first-child { padding-top: 40px; } #intro { max-width: none; } #intro h1 { width: 500px; font-size: 64px; }' });
+await page.addStyleTag({ content: '#menu, #opening > p { display: none; } #opening { min-height: 0; height: 525px; padding: 0 48px 24px; } #opening h1 { font-size: 80px; } .doors { margin-top: 34px; } .doors img { height: 178px; }' });
 await page.waitForLoadState('networkidle');
 await page.evaluate(() => document.fonts.ready);
 const share = await page.screenshot({ type: 'jpeg', quality: 80 });

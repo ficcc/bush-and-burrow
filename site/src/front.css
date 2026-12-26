@@ -1,94 +1,118 @@
-/* The shapes of the water’s edge take no room. */
+/* The shape of the water’s edge takes no room. */
 body > svg { position: absolute; }
-/* The menu lies on the sky of the first picture. */
+/* The menu lies on the sky. */
 #menu { position: absolute; z-index: 3; top: 0; left: 0; right: 0; }
 
-/* One picture of Australia, cut from the land to the sea. Every animal has a strip, and a new one makes the picture longer. */
-#slice { display: grid; grid-template-rows: auto; grid-auto-rows: minmax(190px, 1fr); min-height: calc(100 * var(--sv)); }
-.strip { position: relative; isolation: isolate; display: flex; align-items: center; padding: 10px var(--edge) 34px; }
-.strip:last-child { padding-bottom: 20px; }
-.land { --shade: 38 22 52; --button: #ffb27a; --ink: #2b1206; }
-.pond { --shade: 12 33 31; --button: #ffd24a; --ink: #1d1a08; }
-.sea { --shade: 4 22 28; --button: #ffb087; --ink: #04161c; }
+/* The page is one way down: from the evening sky to the red earth, into a pond, and out to sea.
+   --step is what the pictures move by: a hundredth of the height of a scene. */
+:root { --step: var(--sv); --night: #1f1a45; --dusk: #8a5a8e; }
+.land { --shade: 38 18 40; --soil: #26122a; }
+.pond { --shade: 10 34 32; --soil: #0a2220; }
+.sea { --shade: 4 26 36; --soil: #041a24; }
 
-/* What you look at: the place, the animal in it, and a shade behind the words. It reaches up over the strip before it, further than its waves are deep. */
-.view { position: absolute; z-index: -1; inset: -14% 0 0; overflow: hidden; clip-path: url(#wave); }
-.strip:nth-child(odd) .view { clip-path: url(#wave-back); }
-.strip:first-child .view { inset: 0; clip-path: none; }
-.view::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--shade) / .92), rgb(var(--shade) / .7) 32%, rgb(var(--shade) / 0) 54%); }
-.strip:first-child .view::after { background: linear-gradient(90deg, rgb(var(--shade) / .93), rgb(var(--shade) / .8) 38%, rgb(var(--shade) / 0) 60%), linear-gradient(rgb(var(--shade) / .6), rgb(var(--shade) / 0) 90px); }
-.sea .view { background: linear-gradient(100deg, transparent 62%, rgb(190 240 245 / .1) 64%, transparent 69%, transparent 78%, rgb(190 240 245 / .08) 81%, transparent 86%), linear-gradient(#1b6c7c, #125a69 45%, #0a4354); }
+/* The first screen: the name, and a door to every animal. */
+#opening { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; min-height: calc(92 * var(--sv)); padding: calc(var(--menu) + 24px) var(--edge) calc(14 * var(--sv)); background: linear-gradient(var(--night), #4d3a78 52%, var(--dusk)); }
+/* The first scene reaches up behind them, not over them. */
+#opening > :not(#sky) { position: relative; z-index: 1; }
+#sky { position: absolute; inset: 0 0 20%; background: url("./pictures/stars.svg") 0 0 / 720px 480px; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+#opening h1 { font-size: clamp(38px, 6.4vw, 150px); line-height: 1.02; text-wrap: balance; }
+#opening > p { margin-top: clamp(18px, 2vw, 48px); max-width: 46ch; font-size: clamp(18px, 1.6vw, 30px); }
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(10px, 2vw, 28px); margin-top: clamp(28px, 5vh, 56px); padding: 0; list-style: none; }
+.doors li { position: relative; display: grid; border-radius: 14px; overflow: hidden; background: rgb(var(--shade)); }
+.doors img { display: block; width: 100%; height: clamp(76px, 20vh, 210px); padding: clamp(8px, 1.6vw, 22px); object-fit: contain; }
+.doors .land img { background: linear-gradient(#d98a63, #a94a30 62%, #8f3a26); }
+.doors .pond img { background: linear-gradient(#5c8f74, #3c6b5c 55%, #8a7a4c); }
+.doors .sea img { background: linear-gradient(#4aa2ac, #186476 60%, #0d4455); }
+.doors a { padding: 11px clamp(10px, 1.6vw, 22px) 13px; font: 400 clamp(18px, 1.9vw, 26px)/1.15 var(--serif); color: var(--text); text-decoration: none; }
+.doors a::before { content: ""; position: absolute; inset: 0; }
+.doors li:hover a { text-decoration: underline; text-decoration-thickness: 1px; }
+.doors a:focus-visible { outline: none; }
+.doors a:focus-visible::before { outline: 3px solid var(--mark); outline-offset: -3px; border-radius: 14px; }
+
+/* A scene. All of them are built the same way: the words on the left, the animal on the right, the games below. */
+.scene { position: relative; isolation: isolate; display: grid; grid-template: 1fr auto / var(--two); gap: 24px var(--between); min-height: calc(100 * var(--sv)); padding: calc(var(--menu) + 24px) var(--edge) calc(9 * var(--sv) + 16px); background: var(--soil); }
+/* The first one lies in the evening sky of the first screen, so nothing shows where the one ends and the other begins. */
+.scene:first-child { background: none; }
+/* What you look at. It reaches over the scene before it, further than its wave is deep. */
+.view { position: absolute; z-index: -1; inset: -7% 0 0; overflow: hidden; clip-path: url(#wave); background: var(--soil); }
+.scene:first-child .view { inset: calc(-30 * var(--sv)) 0 0; clip-path: none; background: none; -webkit-mask-image: linear-gradient(transparent, #000 calc(26 * var(--step))); mask-image: linear-gradient(transparent, #000 calc(26 * var(--step))); }
+/* The shade behind the words and the games lies still, so they can be read wherever the pictures are. */
+.view::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--shade) / .9), rgb(var(--shade) / .74) 34%, rgb(var(--shade) / 0) 58%), linear-gradient(0deg, rgb(var(--shade) / .9) 60px, rgb(var(--shade) / 0) 280px); }
 .view img { position: absolute; display: block; }
-.place { width: 100%; height: 100%; object-fit: cover; object-position: 76% 84%; }
-.animal { top: 54%; left: 71%; width: min(36vw, 620px); height: 78%; object-fit: contain; transform: translate(-50%, -50%); }
+/* The far picture and the ground are equally large and have the same horizon. They are taller than the scene, because the far one moves. */
+.far, .ground { left: 0; bottom: 0; width: 100%; height: calc(100% + 24 * var(--step)); object-fit: cover; object-position: 66% 64%; }
+.animal { top: 47%; left: 72%; width: 46vw; height: 52%; object-fit: contain; transform: translate(-50%, -50%); }
+/* What is close by lies in front of the shade, but never under words. */
+.near { z-index: 1; left: -4%; bottom: calc(-2 * var(--step)); width: 108%; height: calc(42 * var(--step)); object-fit: cover; object-position: 50% 100%; -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 62%); mask-image: linear-gradient(90deg, transparent 40%, #000 62%); }
+.words { align-self: center; max-width: 34em; font-size: clamp(17px, 1.4vw, 26px); }
+.words h2 { font-size: clamp(32px, 3.9vw, 88px); }
+.words p { margin-top: 16px; }
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
+.ways a:not(.go) { padding: 10px 0; }
+.ways .go { flex: none; }
+/* The button reaches over the picture, so a tap on the animal works too. What comes after it stays on top. */
+.ways .go::before { content: ""; position: absolute; inset: 0 0 0 44%; }
+.ways a:not(.go), .play { position: relative; }
+.ways .go:hover { background-image: linear-gradient(rgb(255 255 255 / .22), rgb(255 255 255 / .22)); }
 
-/* The first strip holds the name of the site above the first animal. */
-.strip:first-child { display: grid; align-content: space-between; gap: 18px; padding: calc(var(--menu) + 8px) var(--edge) 44px; }
-#intro { position: relative; z-index: 1; max-width: min(500px, 44vw); }
-#intro h1 { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.05; }
-#intro p { margin-top: 12px; font-size: clamp(17px, 1.6vw, 20px); }
-.words { max-width: min(420px, 42vw); }
-.words h2 { font-size: clamp(22px, 2.2vw, 30px); }
-.words p { margin: 4px 0 12px; }
-.words .go { background: var(--button); color: var(--ink); }
-/* Not a filter: that would shrink what is under the button to the button itself. */
-.words .go:hover { background-image: linear-gradient(rgb(255 255 255 / .22), rgb(255 255 255 / .22)); }
-/* The button reaches over the whole strip, so a tap on the animal works too. */
-.words .go::before { content: ""; position: absolute; inset: 0; }
-
-/* The stories, one after the other. */
-#stories { padding: 56px var(--edge) 0; }
-#stories > h2, #know > h2 { font-size: clamp(28px, 3vw, 42px); margin: 0 0 32px; }
-.story { display: grid; grid-template-columns: minmax(260px, 5fr) 7fr; gap: 20px clamp(24px, 4vw, 64px); padding: 32px 0 40px; border-top: 1px solid var(--rule); }
-.story h3 { font-size: clamp(24px, 2.3vw, 32px); }
-.story p { margin-top: 10px; max-width: 58ch; }
-.ways { display: flex; flex-wrap: wrap; gap: 0 24px; }
-.ways a { padding: 10px 0; }
-.games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 0; list-style: none; }
-.games li { position: relative; }
-.games img { display: block; width: 100%; height: auto; border-radius: 10px; }
-.games a { display: block; padding: 8px 0; font-weight: 600; line-height: 1.25; color: var(--text); text-decoration: none; }
-.games a::before { content: ""; position: absolute; inset: 0; border-radius: 10px; }
-.games a:hover { text-decoration: underline; }
+/* The games, in one row over the whole width. */
+.play { grid-column: 1 / -1; }
+.play h3 { font-size: 22px; margin-bottom: 12px; }
+.games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px clamp(10px, 1.4vw, 20px); padding: 0; list-style: none; }
+.games li { position: relative; display: flex; align-items: center; gap: 14px; border-radius: 12px; overflow: hidden; background: rgb(var(--shade) / .94); }
+.games img { flex: none; display: block; width: 42%; max-width: 132px; height: auto; }
+.games a { padding: 8px 12px 8px 0; font-weight: 600; line-height: 1.25; color: var(--text); text-decoration: none; }
+.games a::before { content: ""; position: absolute; inset: 0; }
+.games li:hover a { text-decoration: underline; }
 .games a:focus-visible { outline: none; }
-.games a:focus-visible::before { outline: 3px solid var(--mark); outline-offset: 3px; }
+.games a:focus-visible::before { outline: 3px solid var(--mark); outline-offset: -3px; border-radius: 12px; }
 
-#know { padding-top: 56px; }
-.fact { display: grid; grid-template-columns: minmax(200px, 3fr) 6fr; gap: 10px 48px; padding: 26px 0; border-top: 1px solid var(--rule); }
-.fact h3 { font-size: 24px; }
+/* For grown-ups, on the same grid. */
+#know { padding-top: 72px; }
+#know > h2 { font-size: clamp(32px, 3.9vw, 88px); margin: 0 0 32px; }
+.fact { display: grid; grid-template-columns: var(--two); gap: 10px var(--between); padding: 28px 0; border-top: 1px solid var(--rule); }
+.fact h3 { font-size: 26px; }
 .fact p { max-width: 62ch; }
-.fact :is(p, ul) + p { margin-top: 10px; }
-.read { display: grid; gap: 2px; margin-top: 6px; padding: 0; list-style: none; overflow-wrap: anywhere; }
+.fact :is(p, ul) + p { margin-top: 12px; }
+.read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; margin-top: 8px; padding: 0; list-style: none; overflow-wrap: anywhere; }
 .read li { padding: 6px 0; }
 .read .small { display: block; }
 
-@media (max-width: 1000px) { .story { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 760px) { .fact { grid-template-columns: minmax(0, 1fr); } .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .read { grid-template-columns: minmax(0, 1fr); } .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* On a phone the animal is above its words. */
-@media (max-width: 520px) {
-  #slice { grid-auto-rows: auto; min-height: 0; }
-  /* Room for the picture as far as the animal’s feet, and for the words below them. */
-  .strip:first-child { min-height: calc(113vw + 194px); padding-bottom: 56px; }
-  #intro { max-width: none; }
-  #intro h1 { font-size: clamp(29px, 9vw, 40px); }
-  #intro p { margin-top: 8px; }
-  .words { max-width: none; width: 100%; }
-  .words p { margin: 2px 0 10px; }
-  .land .place { height: auto; }
-  .land .view { background: #8f3a26; }
-  .pond .place { object-position: 50% 100%; }
-  .strip { padding: 0 var(--edge) 56px; }
-  .strip:not(:first-child) { padding-top: 41vw; }
-  .strip:last-child { padding-bottom: 28px; }
-  .animal { top: calc(14% + 19vw); left: 50%; width: 82vw; height: 38vw; }
-  .view::after { background: linear-gradient(rgb(var(--shade) / 0) 40%, rgb(var(--shade) / .82) 64%); }
-  .strip:first-child .view::after { background: linear-gradient(rgb(var(--shade) / .9), rgb(var(--shade) / .72) 170px, rgb(var(--shade) / 0) 260px), linear-gradient(0deg, rgb(var(--shade) / .84) 130px, rgb(var(--shade) / .55) 185px, rgb(var(--shade) / 0) 235px); }
+/* On an upright screen the animal is above its words. Below the picture the scene is plain. */
+@media (max-width: 599px), (max-width: 1100px) and (orientation: portrait) {
+  :root { --step: .9vw; }
+  .scene { grid-template: auto / minmax(0, 1fr); align-content: start; min-height: 0; gap: 26px; padding: 88vw var(--edge) calc(8vw + 40px); }
+  .view { inset: -8vw 0 auto; height: 112vw; }
+  .scene:first-child .view { inset: -34vw 0 auto; height: 138vw; }
+  .view::after { background: linear-gradient(0deg, var(--soil), rgb(var(--shade) / 0) 34vw); }
+  .animal { top: 50%; left: 50%; width: 88vw; height: 60vw; }
+  .scene:first-child { background: linear-gradient(transparent 70vw, var(--soil) 96vw); }
+  .near { bottom: 16vw; height: 33vw; -webkit-mask-image: none; mask-image: none; }
+  .doors img { height: auto; aspect-ratio: 5 / 4; padding: 6px; }
+  .doors a { padding: 9px 10px 11px; }
+  .words { max-width: none; }
+  .ways .go::before { inset: 0 0 auto; height: 84vw; }
+  .words p { margin-top: 12px; }
+  .games li { display: block; }
+  .games img { width: 100%; max-width: none; }
+  .games a { display: block; padding: 8px 12px 12px; }
 }
+@media (max-width: 760px) { .fact { grid-template-columns: minmax(0, 1fr); } }
 
-/* The animals swim into place once, and move a little when a strip is pointed at. */
-@media (prefers-reduced-motion: no-preference) {
-  .animal { animation: swim 2.6s cubic-bezier(.2, .7, .3, 1) both; transition: transform .6s ease-out; }
-  @keyframes swim { from { transform: translate(calc(-50% - 14vw), -46%); } }
-  .strip:hover .animal { transform: translate(calc(-50% + 14px), -52%); }
+/* Parallax. While a scene goes by, what is far away lags behind, the animal swims along, and what is close by hurries past.
+   Every scene has these same speeds. Browsers that do not know this, and people who want less motion, get the still picture. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scene { view-timeline: --scene block; }
+    .far, .animal, .near { animation: go-by linear both; animation-timeline: --scene; animation-range: cover; }
+    @keyframes go-by { from { translate: var(--x0, 0) var(--y0, 0); } to { translate: var(--x1, 0) var(--y1, 0); } }
+    .far { --y1: calc(24 * var(--step)); }
+    .animal { --x0: calc(-7 * var(--step)); --x1: calc(7 * var(--step)); --y0: calc(9 * var(--step)); --y1: calc(-9 * var(--step)); }
+    .near { --y0: calc(18 * var(--step)); --y1: calc(-18 * var(--step)); }
+    /* The sky of the first screen is the farthest of all. */
+    #opening { view-timeline: --opening block; }
+    #sky { animation: go-by linear both; animation-timeline: --opening; animation-range: exit; --y1: calc(40 * var(--step)); }
+  }
 }

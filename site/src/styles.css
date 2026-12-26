@@ -13,6 +13,8 @@
   --deep: #05181e; --text: #faf0e6; --quiet: #c9d6d6; --rule: #1f4a55; --mark: #ffb27a;
   --serif: "Source Serif 4", "Serif until then", "Heading until then", Georgia, serif; --sans: "Source Sans 3", "Sans until then", "Bold until then", "Segoe UI", system-ui, sans-serif;
   --edge: clamp(16px, 4vw, 64px); --menu: 52px;
+  /* The one grid of the site: words on the left, and what goes with them on the right. */
+  --two: minmax(0, 5fr) minmax(0, 7fr); --between: clamp(24px, 4vw, 64px);
   /* A hundredth of the screen's height while a phone's address bar shows. Browsers from 2022 may not know it. */
   --sv: 1vh;
 }
@@ -46,7 +48,8 @@ a[href^="http"]:not([href^="https://ficcc.github.io/"])::after { content: "\2197
 /* One row for each of those we thank: who on the left, what on the right. */
 .band section h3 { font-size: 24px; margin: 36px 0 12px; }
 .thanks { padding: 0; list-style: none; }
-.thanks li { display: grid; grid-template-columns: minmax(200px, 3fr) 6fr; gap: 4px 48px; padding: 14px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.thanks li { display: grid; grid-template-columns: var(--two); gap: 4px var(--between); padding: 14px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
 .thanks .by { font-weight: 600; }
 .thanks p { max-width: 68ch; }
 @media (max-width: 760px) { body { font-size: 17px; } .thanks li { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1900px) { body { font-size: 21px; } .small { font-size: 18px; } }

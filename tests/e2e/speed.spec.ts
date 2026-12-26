@@ -12,7 +12,7 @@ for (const [file, what] of [['index.html', 'the front page'], ['thanks.html', 't
     const start = performance.now();
     await page.goto(`/${file}`, { waitUntil: 'commit' });
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 10_000 });
-    if (file === 'index.html') await expect.poll(() => page.locator('.place').first().evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), { intervals: [50] }).toBe(true);
+    if (file === 'index.html') await expect.poll(() => page.locator('.doors img, .scene:first-child .far').evaluateAll((all) => (all as HTMLImageElement[]).every((img) => img.complete && img.naturalWidth > 0)), { intervals: [50] }).toBe(true);
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     const ready = (performance.now() - start) / 1000;
     const moved = await page.evaluate(() => new Promise<number>((done) => {
@@ -26,3 +26,26 @@ for (const [file, what] of [['index.html', 'the front page'], ['thanks.html', 't
     expect(moved).toBeLessThan(0.05);
   });
 }
+
+test('the pictures move smoothly past each other on a slow phone', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const phone = await page.context().newCDPSession(page);
+  await phone.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await page.goto('/index.html');
+  await page.evaluate(async () => { for (const img of document.images) img.loading = 'eager'; await Promise.all([...document.images].map((img) => img.decode())); });
+  // From the top to the end in six seconds.
+  const speed = await page.evaluate(() => new Promise<number>((done) => {
+    const long = document.documentElement.scrollHeight - innerHeight;
+    let [first, frames] = [0, 0];
+    const step = (now: number) => {
+      first ||= now;
+      frames++;
+      scrollTo({ top: long * (now - first) / 6000, behavior: 'instant' });
+      if (now - first < 6000) requestAnimationFrame(step); else done(frames / 6);
+    };
+    requestAnimationFrame(step);
+  }));
+  console.log(`scrolling: ${speed.toFixed(0)} pictures a second`);
+  // GitHub's machines have no graphics card. There the limit only finds what has become much slower.
+  expect(speed).toBeGreaterThanOrEqual(process.env.GITHUB_ACTIONS ? 15 : 40);
+});

@@ -42,8 +42,8 @@ npm run e2e        # browser tests
 
 The animal first gets a site of its own, in a repository of its own, like the three above. The wombat site is the best one to start from: it is the newest and the smallest. Then, here:
 
-1. **Its entry.** Add it to `content/animals.json`. That alone gives it a strip in the big picture, its story, its games, its repository, its section on the thank-you page and its pages in the sitemap. The words that count the animals (“Three real animals”) and list them change by themselves.
-2. **Its picture.** Add it to the list in `scripts/pictures.ts` and run that. An animal can live on the `land`, in the `pond` or in the `sea`. A new kind of place gets its colours in `site/src/front.css`, beside those three.
+1. **Its entry.** Add it to `content/animals.json`. That alone gives it a door on the first screen, a scene with its story and its games, its repository, its section on the thank-you page and its pages in the sitemap. The words that count the animals (“Three real animals”) and list them change by themselves.
+2. **Its pictures.** Every scene is built from the same layers, so a new one looks and moves like the others. Add them to the list in `scripts/pictures.ts` and run that. For an animal called `koala` they are `koala.webp` (the animal by itself), `koala-far-wide.webp` and `koala-far-tall.webp` (what is far away, for a computer and for a phone) and `koala-near.webp` (what is close by). An animal that stands on the ground has `"stands": true` in its entry, and also `koala-wide.webp` and `koala-tall.webp`: the animal with its ground. A test names every picture that is missing. An animal can live on the `land`, in the `pond` or in the `sea`. A new kind of place gets its colours in `site/src/front.css`, beside those three.
 3. **Its sources.** Run `npm run sisters` and `npm test`. `tests/unit/credits.test.ts` names every source of the new site that is not thanked yet. Add each one to `content/credits.json`, or to `content/left-out.json` with the reason.
 4. **The README and the sharing picture.** Add it to the table above. Run `npm run build` and `npx tsx scripts/share.ts`.
 

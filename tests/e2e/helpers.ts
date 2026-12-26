@@ -10,8 +10,6 @@ export async function openAll(page: Page, file: string): Promise<void> {
     for (const img of document.images) img.loading = 'eager';
     await document.fonts.ready;
     await Promise.all([...document.images].map((img) => img.decode()));
-    // The animals need not be waited for: this puts them where they come to rest.
-    for (const a of document.getAnimations()) a.finish();
   });
 }
 
@@ -29,14 +27,13 @@ export const shutOut = async (page: Page): Promise<string[]> => (await new AxeBu
 /** Where everything is on the page. */
 export const places = (page: Page, selector: string) => page.evaluate((selector) => [...document.querySelectorAll(selector)]
   .map((e) => { const b = e.getBoundingClientRect(); return `${e.id || e.className || e.tagName}: ${[b.x, b.y + scrollY, b.width, b.height].map(Math.round).join(' ')}`; }), selector);
-export const PARTS = '#menu a, #intro > *, .strip, .place, .animal, .words, .words > *, h1, h2, h3, .story > *, .games li, .games img, .fact, .fact > *, .thanks li, .thanks li > *';
+export const PARTS = '#menu a, #opening, #opening > *, .doors li, .doors img, .scene, .view, .view img, .words, .words > *, h1, h2, h3, .play, .games li, .games img, .fact, .fact > *, .thanks li, .thanks li > *';
 
 /** Which words are on top of each other, outside the screen, or make the page scroll sideways. */
 export const stray = (page: Page) => page.evaluate(() => {
   const found: string[] = [];
   const name = (e: Element) => `${e.tagName} ${e.textContent.trim().slice(0, 24)}`;
-  // The button of a strip reaches over all of it, but its words do not.
-  const parts = [...document.querySelectorAll('#menu a, h1, h2, h3, p, .go, .games a, .read li')].map((e) => { const range = document.createRange(); range.selectNodeContents(e); return { e, b: range.getBoundingClientRect() }; });
+  const parts = [...document.querySelectorAll('#menu a, h1, h2, h3, p, .go, .doors a, .games a, .read li')].map((e) => { const range = document.createRange(); range.selectNodeContents(e); return { e, b: range.getBoundingClientRect() }; });
   for (const [i, { e: a, b: A }] of parts.entries()) {
     if (A.left < 0 || A.right > innerWidth + 1) found.push(`${name(a)} sticks out`);
     for (const { e: b, b: B } of parts.slice(i + 1)) if (!a.contains(b) && Math.min(A.right, B.right) - Math.max(A.left, B.left) > 2 && Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > 2) found.push(`${name(a)} overlaps ${name(b)}`);
@@ -48,15 +45,23 @@ export const stray = (page: Page) => page.evaluate(() => {
 
 /** The words on the screen that are too hard to read against what is really drawn behind them. */
 export async function faint(page: Page, blank: Page): Promise<{ looked: number; found: string[] }> {
-  const words = await page.evaluate(() => [...document.querySelectorAll('#menu a, h1, h2, h3, p, .go, .games a, .read a, .thanks a')].flatMap((el) => {
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const style = getComputedStyle(el);
-    // Line by line: a long text has room beside its last line.
-    return [...range.getClientRects()].filter((b) => b.width >= 4 && b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight)
-      .map(({ left, top, right, bottom }) => ({ name: el.textContent.trim().slice(0, 30), left, top, right, bottom, colour: style.color.match(/[\d.]+/g)!.map(Number), // A little more than the rule asks, because every computer draws letters and pictures a little differently.
-        need: parseFloat(style.fontSize) >= 24 ? 3.3 : 4.8 }));
-  }));
+  const words = await page.evaluate(() => {
+    // Every piece of text by itself, because a button within a paragraph has its own colour and its own ground.
+    const texts: Text[] = [];
+    const all = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (all.nextNode()) if (all.currentNode.textContent!.trim() && !all.currentNode.parentElement!.closest('script, style, svg')) texts.push(all.currentNode as Text);
+    return texts.flatMap((text) => {
+      const el = text.parentElement!;
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const style = getComputedStyle(el);
+      // Line by line: a long text has room beside its last line.
+      return [...range.getClientRects()].filter((b) => b.width >= 4 && b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight)
+        .map(({ left, top, right, bottom }) => ({ name: el.textContent.trim().slice(0, 30), left, top, right, bottom, colour: style.color.match(/[\d.]+/g)!.map(Number),
+          // A little more than the rule asks, because every computer draws letters and pictures a little differently.
+          need: parseFloat(style.fontSize) >= 24 ? 3.3 : 4.8 }));
+    });
+  });
   const hide = await page.addStyleTag({ content: '* { color: transparent !important; text-decoration: none !important; transition: none !important; }' });
   const shot = (await page.screenshot()).toString('base64');
   await hide.evaluate((el) => { (el as Element).remove(); });
