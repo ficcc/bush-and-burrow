@@ -67,6 +67,8 @@ test('every thank-you says who, what and what for, once', () => {
     expect(Object.keys(KINDS), c.title).toContain(c.kind);
     for (const words of [c.by, c.title, c.use]) expect(words, c.url).toMatch(/\S{2}/);
     expect(c.url).toMatch(/^https:\/\//);
+    // What the sites show, play or carry has a licence. From the others they take only facts.
+    if (['shown', 'letters', 'code'].includes(c.kind)) expect(c.licence, c.title).toBeTruthy();
     // A licence that has an address is always given with its name.
     if (c.licenceUrl) expect(c.licence, c.title).toBeTruthy();
   }

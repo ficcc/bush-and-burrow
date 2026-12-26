@@ -3,13 +3,15 @@
 @import "@fontsource/source-sans-3/latin-600.css";
 
 /* What stands in for our letters until they arrive, made as wide as they are so that nothing jumps. */
-@font-face { font-family: "Sans until then"; src: local("Segoe UI"), local("Roboto"), local("Helvetica Neue"), local("Arial"); size-adjust: 93.5%; }
-@font-face { font-family: "Sans until then"; font-weight: 600; src: local("Segoe UI Semibold"), local("Roboto Medium"), local("Helvetica Neue Medium"), local("Arial Bold"); size-adjust: 93%; }
+@font-face { font-family: "Sans until then"; src: local("Segoe UI"), local("Roboto"), local("Helvetica Neue"), local("Arial"), local("Liberation Sans"); size-adjust: 93.5%; }
+@font-face { font-family: "Sans until then"; font-weight: 600; src: local("Segoe UI Semibold"), local("Roboto Medium"), local("Helvetica Neue Medium"); size-adjust: 93%; }
+@font-face { font-family: "Bold until then"; font-weight: 600; src: local("Arial Bold"), local("Liberation Sans Bold"); size-adjust: 89%; }
 @font-face { font-family: "Serif until then"; src: local("Georgia"); size-adjust: 107%; }
+@font-face { font-family: "Heading until then"; src: local("Times New Roman"), local("Liberation Serif"); size-adjust: 118%; }
 
 :root {
   --deep: #05181e; --text: #faf0e6; --quiet: #c9d6d6; --rule: #1f4a55; --mark: #ffb27a;
-  --serif: "Source Serif 4", "Serif until then", Georgia, serif; --sans: "Source Sans 3", "Sans until then", "Segoe UI", system-ui, sans-serif;
+  --serif: "Source Serif 4", "Serif until then", "Heading until then", Georgia, serif; --sans: "Source Sans 3", "Sans until then", "Bold until then", "Segoe UI", system-ui, sans-serif;
   --edge: clamp(16px, 4vw, 64px); --menu: 52px;
   /* A hundredth of the screen's height while a phone's address bar shows. Browsers from 2022 may not know it. */
   --sv: 1vh;

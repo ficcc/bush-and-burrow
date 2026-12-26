@@ -70,7 +70,7 @@ test('no page asks another site for anything, stores anything or goes wrong', as
   await openAll(page, 'index.html');
   await page.locator('#menu').getByRole('link', { name: 'Open source' }).click();
   await expect(page.locator('#open-source')).toBeInViewport();
-  await page.getByRole('link', { name: 'We thank all of them by name' }).click();
+  await page.getByRole('link', { name: 'See everyone we thank' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Thank you' })).toBeVisible();
   await openAll(page, 'thanks.html');
   await page.locator('#menu').getByRole('link', { name: 'Stories' }).click();
