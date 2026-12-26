@@ -54,7 +54,8 @@ export async function faint(page: Page, blank: Page): Promise<{ looked: number; 
     const style = getComputedStyle(el);
     // Line by line: a long text has room beside its last line.
     return [...range.getClientRects()].filter((b) => b.width >= 4 && b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight)
-      .map(({ left, top, right, bottom }) => ({ name: el.textContent.trim().slice(0, 30), left, top, right, bottom, colour: style.color.match(/[\d.]+/g)!.map(Number), need: parseFloat(style.fontSize) >= 24 ? 3 : 4.5 }));
+      .map(({ left, top, right, bottom }) => ({ name: el.textContent.trim().slice(0, 30), left, top, right, bottom, colour: style.color.match(/[\d.]+/g)!.map(Number), // A little more than the rule asks, because every computer draws letters and pictures a little differently.
+        need: parseFloat(style.fontSize) >= 24 ? 3.3 : 4.8 }));
   }));
   const hide = await page.addStyleTag({ content: '* { color: transparent !important; text-decoration: none !important; transition: none !important; }' });
   const shot = (await page.screenshot()).toString('base64');

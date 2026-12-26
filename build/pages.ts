@@ -18,8 +18,17 @@ function strip(animal: Animal, i: number, intro: string): string {
   return `<div class="strip ${home}"><div class="view">${land ?? ''}${alone ?? ''}</div>${i === 0 ? intro : ''}<div class="words"><h2>${plain(title)}</h2><p>${plain(line)}</p>${link(address, meet, ' class="go"')}</div></div>`;
 }
 
+const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const everyone = (animals: Animal[]): string => animals.map((a) => a.called).join(', ').replace(/, ([^,]*)$/, ' and $1');
+/** Puts how many animals there are, and which, where a page says {three}, {Three} or {animals}. */
+const countIn = (html: string, animals: Animal[]): string => {
+  const number = NUMBERS[animals.length] ?? String(animals.length);
+  return html.replaceAll('{three}', number).replaceAll('{Three}', number[0]!.toUpperCase() + number.slice(1)).replaceAll('{animals}', plain(everyone(animals)));
+};
+
 const story = (animal: Animal): string => `<article class="story ${animal.home}" id="${animal.id}"><div><h3>${plain(short(animal).replace(/^t/, 'T'))}</h3><p>${plain(animal.about)}</p><p class="ways">${link(animal.address + animal.story, 'Read the story')} ${link(animal.address + animal.sources, 'Where every fact comes from')}</p></div>`
-  + `<ul class="games">${animal.games.map((g) => `<li><img src="${PICTURES}/games/${g.picture}" alt="" width="480" height="300" loading="lazy">${link(animal.address + g.to, g.name)}</li>`).join('')}</ul></article>`;
+  + (animal.games.length > 0 ? `<ul class="games">${animal.games.map((g) => `<li><img src="${PICTURES}/games/${g.picture}" alt="" width="480" height="300" loading="lazy">${link(animal.address + g.to, g.name)}</li>`).join('')}</ul>` : '')
+  + '</article>';
 
 const repository = (url: string, what: string): string => `<li>${link(url, url.replace('https://', ''))} <span class="small">${plain(what)}</span></li>`;
 
@@ -56,7 +65,7 @@ function head(html: string, page: string, { site, animals }: Given): string {
     `<meta property="og:image" content="${site.address}share.jpg">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
-    `<meta property="og:image:alt" content="A wombat on red earth, a platypus in a pond and a humpback whale in the sea, one above the other">`,
+    `<meta property="og:image:alt" content="${plain(site.name)}: ${plain(everyone(animals))}, one above the other">`,
     '<meta name="twitter:card" content="summary_large_image">',
     ...(page === 'index.html' ? [`<script type="application/ld+json">${JSON.stringify(about).replaceAll('<', '\\u003c')}</script>`] : []),
   ].join('\n');
@@ -65,8 +74,9 @@ function head(html: string, page: string, { site, animals }: Given): string {
 /** Fills a page while the site is built, so that it needs no JavaScript. */
 export function fillPage(html: string, page: string, given: Given): string {
   const { site, animals, credits } = given;
-  return html
-    .replace('<!-- head -->', () => head(html, page, given))
+  const counted = countIn(html, animals);
+  return counted
+    .replace('<!-- head -->', () => head(counted, page, given))
     .replace(/<div data-strips>(.*?)<\/div data-strips>/s, (_, intro: string) => animals.map((a, i) => strip(a, i, intro.trim())).join('\n'))
     .replace('<div data-stories></div>', () => animals.map(story).join('\n'))
     .replace('<ul data-repositories></ul>', () => `<ul class="read">${animals.map((a) => repository(a.repository, a.title)).join('')}${repository(site.repository, 'This front page')}</ul>`)

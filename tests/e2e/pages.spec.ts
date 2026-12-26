@@ -14,6 +14,30 @@ for (const [width, height] of SCREENS) {
   });
 }
 
+for (const animals of [5, 9]) {
+  test(`there is room for ${animals} animals`, async ({ page, isMobile }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const [width, height] of isMobile ? [[320, 568], [375, 812], [600, 960]] as const : [[1024, 768], [1280, 800], [2560, 1300]] as const) {
+      await page.setViewportSize({ width, height });
+      await openAll(page, 'index.html');
+      const before = await places(page, '.strip');
+      // The page with the platypus and the whale again and again.
+      await page.evaluate((animals) => {
+        for (const kind of ['.strip', '.story']) {
+          const [, ...others] = document.querySelectorAll(kind);
+          for (let i = 3; i < animals; i++) others[0]!.parentElement!.append(others[i % 2]!.cloneNode(true));
+        }
+      }, animals);
+      expect(await page.locator('.strip').count()).toBe(animals);
+      expect(await stray(page), `${width}`).toEqual([]);
+      const heights = await page.locator('.strip').evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().height)));
+      // The first one still has its name and its animal, and none is too low for its words and its picture.
+      expect(heights[0], `${width}`).toBeGreaterThanOrEqual(Math.min(380, Number(before[0]!.split(' ').pop())));
+      expect(Math.min(...heights), `${width}`).toBeGreaterThanOrEqual(185);
+    }
+  });
+}
+
 test('the first screen has the name of the site, and every animal can be met from it', async ({ page, isMobile }) => {
   await openAll(page, 'index.html');
   await expect(page.getByRole('heading', { level: 1, name: 'Australian Animal Stories' })).toBeInViewport({ ratio: 1 });

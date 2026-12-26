@@ -40,12 +40,22 @@ npm run e2e        # browser tests
 
 ## Adding an animal
 
-1. Add it to `content/animals.json`. That gives it a strip in the big picture, its story, its repository, and its pages in the sitemap.
-2. Add its picture to the list in `scripts/pictures.ts`, and run that. Its landscape, if it is not one of the three, gets its colours in `site/src/front.css`.
-3. Run `npm run sisters` and `npm test`. `tests/unit/credits.test.ts` names every source of the new site that is not thanked yet. Add each one to `content/credits.json`, or to `content/left-out.json` with the reason.
-4. Run `npx tsx scripts/share.ts` after a build, for the picture that chats show beside a link.
+The animal first gets a site of its own, in a repository of its own, like the three above. The wombat site is the best one to start from: it is the newest and the smallest. Then, here:
 
-The words “three” and the animals in the descriptions are written by hand in `site/index.html` and `site/thanks.html`.
+1. **Its entry.** Add it to `content/animals.json`. That alone gives it a strip in the big picture, its story, its games, its repository, its section on the thank-you page and its pages in the sitemap. The words that count the animals (“Three real animals”) and list them change by themselves.
+2. **Its picture.** Add it to the list in `scripts/pictures.ts` and run that. An animal can live on the `land`, in the `pond` or in the `sea`. A new kind of place gets its colours in `site/src/front.css`, beside those three.
+3. **Its sources.** Run `npm run sisters` and `npm test`. `tests/unit/credits.test.ts` names every source of the new site that is not thanked yet. Add each one to `content/credits.json`, or to `content/left-out.json` with the reason.
+4. **The README and the sharing picture.** Add it to the table above. Run `npm run build` and `npx tsx scripts/share.ts`.
+
+The other sites need no change. Each of them links to this page, so the new animal can be found from all of them.
+
+The tests try the page with five and with nine animals.
+
+## Changing something
+
+Every push to `main` is tested on GitHub, and goes live by itself when all tests pass. When one fails, the site stays as it was. The other three sites work the same way.
+
+When one of the other sites changes, run `npm run sisters` and `npm test` here. They fail when a page, a game or a number that this page names is no longer there, or when somebody new must be thanked.
 
 ## Where things are
 

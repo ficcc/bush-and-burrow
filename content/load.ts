@@ -7,6 +7,8 @@ export interface Animal {
   /** Where it lives. Decides the colours of its strip on the front page. */
   home: 'land' | 'pond' | 'sea';
   kind: string;
+  /** As it is called in a list of all the animals: “a wombat”. */
+  called: string;
   title: string;
   /** The one line under its title. */
   line: string;
@@ -24,6 +26,7 @@ export interface Animal {
   sources: string;
   pages: string[];
   repository: string;
+  /** The games to show. There may be none. */
   games: { name: string; to: string; picture: string }[];
 }
 

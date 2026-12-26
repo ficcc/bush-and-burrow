@@ -40,6 +40,11 @@ test('only our own code is called open source, and what is not ours is named', (
   for (const page of pages) expect(page).not.toMatch(/(everything|sites?|stories|pictures|facts) (is|are) open source/i);
 });
 
+test('the README names every animal', () => {
+  const readme = readFileSync('README.md', 'utf8');
+  for (const a of ANIMALS) for (const says of [a.title, a.address, a.repository]) expect(readme).toContain(says);
+});
+
 test('the words are plain and few', () => {
   for (const { title, line, about } of ANIMALS) {
     expect(line.length, title).toBeLessThanOrEqual(48);

@@ -32,7 +32,7 @@ describe.each(PAGES)('%s', (page) => {
     expect(existsSync('site/public/icon.png')).toBe(true);
   });
   test('is whole: nothing is left to fill, and no script is needed', () => {
-    expect(html).not.toMatch(/data-(strips|stories|repositories|credits)|<!-- head|undefined|null/);
+    expect(html).not.toMatch(/data-(strips|stories|repositories|credits)|<!-- head|undefined|null|\{(three|Three|animals)\}/);
     expect(html.replace(/<script type="application\/ld\+json">.*?<\/script>/s, '')).not.toMatch(/<script|\son\w+=/);
   });
   test('its links within this site lead somewhere', () => {
@@ -87,11 +87,16 @@ test('every site has the same open licence as this one', () => {
 });
 
 test('a new animal gets a strip, a story, a repository, thanks and pages for search engines from its entry alone', () => {
-  const extra = { ...ANIMALS[1]!, id: 'quokka', title: 'The quokka', address: 'https://ficcc.github.io/quokka/', repository: 'https://github.com/ficcc/quokka' };
+  const extra = { ...ANIMALS[1]!, id: 'quokka', called: 'a quokka', title: 'The quokka', address: 'https://ficcc.github.io/quokka/', repository: 'https://github.com/ficcc/quokka', games: [] };
   const given = { site: SITE, animals: [...ANIMALS, extra], credits: [...CREDITS, { ...CREDITS[0]!, for: 'quokka', by: 'Somebody Else' }] };
   const html = fillPage(readFileSync('site/index.html', 'utf8'), 'index.html', given);
   expect(html.match(/class="strip /g)).toHaveLength(ANIMALS.length + 1);
   expect(html).toContain('id="quokka"');
+  // The words count the animals too.
+  expect(html).toContain('<p>Four real animals');
+  expect(html).toContain('<h2>Four true stories');
+  expect(meta(html, 'description')).toContain('Meet a wombat, a platypus, a humpback whale and a quokka in 3D');
+  expect(html.match(/class="games"/g)).toHaveLength(ANIMALS.length);
   expect(html).toContain('github.com/ficcc/quokka');
   expect(fillPage(readFileSync('site/thanks.html', 'utf8'), 'thanks.html', given)).toContain('Somebody Else');
   expect(sitemap(SITE.address, given.animals)).toContain('https://ficcc.github.io/quokka/story.html');
