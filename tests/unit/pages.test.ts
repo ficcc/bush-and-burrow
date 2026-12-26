@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { PAGES, robots, sitemap } from '../../build/files.ts';
+import { PAGES, sitemap } from '../../build/files.ts';
 import { fillPage } from '../../build/pages.ts';
 import { ANIMALS, CREDITS, SITE } from '../../content/load.ts';
 import { IDS, sister } from './sisters.ts';
@@ -64,8 +64,6 @@ test('the map for search engines has every page of every site, and nothing else'
   // The page of one whale is empty until a whale is named in its address.
   const wanted = [...pages(readdirSync('site').map((f) => `site/${f}`)).map((p) => SITE.address + p), ...ANIMALS.flatMap((a) => pages(sister(a.id).files).filter((p) => p !== 'whale.html').map((p) => a.address + p))];
   expect([...listed].sort()).toEqual([...wanted].sort());
-  expect(robots(SITE.address)).toContain(`Sitemap: ${SITE.address}sitemap.xml`);
-  expect(robots(SITE.address)).not.toContain('Disallow');
 });
 
 test('what search engines are told is what the page says', () => {

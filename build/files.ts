@@ -12,7 +12,6 @@ export const sitemap = (address: string, animals: Animal[]): string => {
   const all = [...PAGES.map((page) => address + page.replace('index.html', '')), ...animals.flatMap((a) => a.pages.map((page) => a.address + page))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`;
 };
-export const robots = (address: string): string => `User-agent: *\nAllow: /\n\nSitemap: ${address}sitemap.xml\n`;
 
 /** What others made and this site carries with it. The lettering says who made it inside its own files, not in the licence beside them. */
 const CARRIED = [
@@ -29,7 +28,7 @@ export const pagesPlugin = (): Plugin[] => [{
   name: 'front-page',
   transformIndexHtml: { order: 'pre', handler: (html, { filename }) => fillPage(html, filename.split(/[\\/]/).pop()!, { site: SITE, animals: ANIMALS, credits: CREDITS }) },
   generateBundle() {
-    for (const [fileName, source] of [['sitemap.xml', sitemap(SITE.address, ANIMALS)], ['robots.txt', robots(SITE.address)], ['licences.txt', licences()]] as const) this.emitFile({ type: 'asset', fileName, source });
+    for (const [fileName, source] of [['sitemap.xml', sitemap(SITE.address, ANIMALS)], ['licences.txt', licences()]] as const) this.emitFile({ type: 'asset', fileName, source });
   },
 }, {
   // Asks for the letters together with the page, so that its words do not jump when they arrive.

@@ -1,6 +1,6 @@
 # Australian Animal Stories
 
-**Visit the site: https://ficcc.github.io/**
+**Visit the site: https://ficcc.github.io/bush-and-burrow/**
 
 The front page of our free websites for children aged 7 to 12. Each one has an Australian animal in 3D and the true story of one real animal, with games on the way.
 
@@ -14,7 +14,7 @@ The front page of our free websites for children aged 7 to 12. Each one has an A
 
 - **The front page** (`index.html`): one picture from the red earth to a pond to the sea, with an animal in each. Below it are the three stories and their games.
 - **Thank you** (`thanks.html`): everyone whose studies, sightings, recordings, news stories, letters and code the sites use, with a link and the licence.
-- **For search engines**: `sitemap.xml` lists every page of all the sites, and `robots.txt` says where it is.
+- **For search engines**: `sitemap.xml` lists every page of all the sites.
 
 The pages have no JavaScript. They ask no other site for anything, set no cookies and store nothing.
 

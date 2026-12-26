@@ -193,6 +193,6 @@ test.describe('without JavaScript', () => {
 
 test('a missing page is missing, and what search engines ask for is there', async ({ request }) => {
   expect((await request.get('/nothing-here.html')).status()).toBe(404);
-  for (const [file, says] of [['robots.txt', 'Sitemap: '], ['sitemap.xml', '<urlset'], ['licences.txt', 'SIL Open Font License']] as const) expect(await (await request.get(`/${file}`)).text()).toContain(says);
+  for (const [file, says] of [['sitemap.xml', '<urlset'], ['licences.txt', 'SIL Open Font License']] as const) expect(await (await request.get(`/${file}`)).text()).toContain(says);
   for (const file of ['share.jpg', 'icon.png']) expect((await request.get(`/${file}`)).headers()['content-type']).toMatch(/^image\//);
 });
