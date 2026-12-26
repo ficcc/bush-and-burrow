@@ -58,11 +58,12 @@ for (const [width, height] of [[375, 812], [1280, 800]] as const) {
       const [from, to] = [await at(height * 0.5), await at(-height * 0.2)];
       moved.push(Object.fromEntries(Object.keys(from).map((c) => [c, [0, 1].map((k) => to[c]![k]! - from[c]![k]!)])));
     }
-    // The scenes are not exactly equally high on a phone, so neither are the speeds.
-    const same = (part: string, k: number) => { const all = moved.flatMap((m) => (m[part] ? [m[part][k]!] : [])); expect(Math.max(...all) - Math.min(...all), part).toBeLessThan(4); return all; };
-    for (const by of same('far', 1)) expect(by).toBeGreaterThan(20);
-    for (const by of same('near', 1)) expect(by).toBeLessThan(-20);
-    for (const by of same('animal', 0)) expect(by).toBeGreaterThan(8);
+    // How far the page scrolled between the two.
+    const way = height * 0.7;
+    const same = (part: string, k: number) => { const all = moved.flatMap((m) => (m[part] ? [m[part][k]!] : [])); expect(Math.max(...all) - Math.min(...all), part).toBeLessThan(2); return all; };
+    for (const by of same('far', 1)) expect(by / way).toBeGreaterThan(0.07);
+    for (const by of same('near', 1)) expect(by / way).toBeLessThan(-0.1);
+    for (const by of same('animal', 0)) expect(by / way).toBeGreaterThan(0.03);
     // What stands on the ground never slides over it.
     for (const by of moved.flatMap((m) => m.ground ?? [])) expect(Math.abs(by)).toBeLessThan(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

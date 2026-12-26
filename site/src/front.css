@@ -47,9 +47,9 @@ body > svg { position: absolute; }
 .words { align-self: center; max-width: 34em; font-size: clamp(17px, 1.4vw, 26px); }
 .words h2 { font-size: clamp(32px, 3.9vw, 88px); }
 .words p { margin-top: 16px; }
-.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
+.ways { display: grid; grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 4px clamp(14px, 1.8vw, 28px); }
+.ways a:last-child { grid-column: 1 / -1; }
 .ways a:not(.go) { padding: 10px 0; }
-.ways .go { flex: none; }
 /* The button reaches over the picture, so a tap on the animal works too. What comes after it stays on top. */
 .ways .go::before { content: ""; position: absolute; inset: 0 0 0 44%; }
 .ways a:not(.go), .play { position: relative; }
@@ -82,7 +82,7 @@ body > svg { position: absolute; }
 
 /* On an upright screen the animal is above its words. Below the picture the scene is plain. */
 @media (max-width: 599px), (max-width: 1100px) and (orientation: portrait) {
-  :root { --step: .9vw; }
+  :root { --step: 1.1vw; }
   .scene { grid-template: auto / minmax(0, 1fr); align-content: start; min-height: 0; gap: 26px; padding: 88vw var(--edge) calc(8vw + 40px); }
   .view { inset: -8vw 0 auto; height: 112vw; }
   .scene:first-child .view { inset: -34vw 0 auto; height: 138vw; }
@@ -100,12 +100,19 @@ body > svg { position: absolute; }
   .games a { display: block; padding: 8px 12px 12px; }
 }
 @media (max-width: 760px) { .fact { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 359px) { .ways { grid-template-columns: auto; } }
 
 /* Parallax. While a scene goes by, what is far away lags behind, the animal swims along, and what is close by hurries past.
    Every scene has these same speeds. Browsers that do not know this, and people who want less motion, get the still picture. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .scene { view-timeline: --scene block; }
+    /* On an upright screen the picture is only the top of its scene. The first picture starts higher, but moves as if it did not. */
+    @media (max-width: 599px), (max-width: 1100px) and (orientation: portrait) {
+      .scene { view-timeline: none; }
+      .view { view-timeline: --scene block; }
+      .scene:first-child .view { view-timeline-inset: 0 26vw; }
+    }
     .far, .animal, .near { animation: go-by linear both; animation-timeline: --scene; animation-range: cover; }
     @keyframes go-by { from { translate: var(--x0, 0) var(--y0, 0); } to { translate: var(--x1, 0) var(--y1, 0); } }
     .far { --y1: calc(24 * var(--step)); }

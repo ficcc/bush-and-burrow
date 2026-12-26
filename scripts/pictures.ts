@@ -206,21 +206,34 @@ for (const [name, width, height, quality] of [['whale-far-wide', 1920, 1632, 0.7
 if ('games'.startsWith(only)) {
   mkdirSync(`${TO}/games`, { recursive: true });
   const page = await browser.newPage();
+  await page.addInitScript('globalThis.__name = (f) => f');
+  await page.goto('about:blank');
   const cards = Object.entries(GAMES).map(([name, from]) => {
     const [of, file] = from.split(' ') as [string, string];
     const kind = file.endsWith('svg') ? 'svg+xml' : file.endsWith('jpg') ? 'jpeg' : 'webp';
     return [name, `data:image/${kind};base64,${readFileSync(`.sisters/${of}/site/src/front/cards/${file}`).toString('base64')}`] as const;
   });
-  const made = await page.evaluate((cards) => Promise.all(cards.map(async ([name, from]) => {
-    const img = new Image();
-    img.src = from;
-    await img.decode();
+  const whale = `data:image/webp;base64,${readFileSync(`${TO}/whale.webp`).toString('base64')}`;
+  const made = await page.evaluate(({ cards, whale }) => Promise.all(cards.map(async ([name, from]) => {
+    const load = async (src: string) => { const img = new Image(); img.src = src; await img.decode(); return img; };
+    const img = await load(from);
     const canvas = document.createElement('canvas');
     [canvas.width, canvas.height] = [480, 300];
     const by = Math.max(480 / img.width, 300 / img.height);
-    canvas.getContext('2d')!.drawImage(img, (480 - img.width * by) / 2, (300 - img.height * by) / 2, img.width * by, img.height * by);
+    const g = canvas.getContext('2d')!;
+    if (name === 'race') {
+      // The map of the race is nearly black. Here its path lies on brighter water, and the whale swims at the end of it.
+      const water = g.createLinearGradient(0, 0, 0, 300);
+      water.addColorStop(0, '#2f8d9a'); water.addColorStop(1, '#0f4d5f');
+      g.fillStyle = water; g.fillRect(0, 0, 480, 300);
+      g.globalCompositeOperation = 'lighten';
+      g.drawImage(img, 0, 90, 560, 350, 0, 0, 480, 300);
+      g.globalCompositeOperation = 'source-over';
+      const animal = await load(whale);
+      g.translate(376, 214); g.rotate(0.42); g.drawImage(animal, -104, -104 * animal.height / animal.width * 0.72, 208, 208 * animal.height / animal.width);
+    } else g.drawImage(img, (480 - img.width * by) / 2, (300 - img.height * by) / 2, img.width * by, img.height * by);
     return [name, canvas.toDataURL('image/webp', 0.68).split(',')[1]!] as const;
-  })), cards);
+  })), { cards, whale });
   for (const [name, data] of made) writeFileSync(`${TO}/games/${name}.webp`, Buffer.from(data, 'base64'));
   console.log(made.length, 'games', `${Math.round(made.reduce((sum, [, data]) => sum + data.length * 0.75, 0) / 1024)} KB together`);
 }
