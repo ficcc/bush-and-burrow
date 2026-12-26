@@ -32,7 +32,7 @@ const SHOTS: Record<string, Shot> = {
 };
 /** Which card of the sister site shows a game. */
 const GAMES: Record<string, string> = {
-  dig: 'wombat second.webp', visit: 'wombat nine.webp', watch: 'wombat pouch.webp', father: 'wombat more.webp',
+  dig: 'wombat second.webp', visit: 'wombat nine.webp', watch: 'wombat pouch.webp', hair: 'wombat more.webp',
   hunt: 'platypus zoo.svg', fill: 'platypus rain.svg', ping: 'platypus home.svg', spot: 'platypus find.svg',
   race: 'whale path.jpg', lunch: 'whale lunch.jpg', song: 'whale travel.jpg', tails: 'whale tails.jpg',
 };

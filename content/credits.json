@@ -111,17 +111,6 @@
   {
     "for": "wombat",
     "kind": "page",
-    "by": "MedlinePlus Genetics, National Library of Medicine, United States",
-    "title": "What is a gene?",
-    "url": "https://medlineplus.gov/genetics/understanding/basics/gene/",
-    "also": [
-      "https://medlineplus.gov/genetics/"
-    ],
-    "use": "What we get from each of our parents."
-  },
-  {
-    "for": "wombat",
-    "kind": "page",
     "by": "WomSAT",
     "title": "WomSAT",
     "url": "https://www.womsat.org.au/womsat/",
@@ -161,12 +150,7 @@
     "kind": "news",
     "by": "EcoNews",
     "year": 2026,
-    "title": "Who’s your daddy? Juvenile wombat’s DNA could solve genetic mystery",
-    "url": "https://econews.com.au/whos-your-daddy-juvenile-wombats-dna-could-solve-genetic-mystery/",
-    "also": [
-      "https://econews.com.au/"
-    ],
-    "use": "The young one of 2026, and the three males."
+    "use": "How many there are in 2026."
   },
   {
     "for": "platypus",

@@ -38,7 +38,7 @@ const repository = (url: string, what: string): string => `<li>${link(url, url.r
 /** Someone we thank: who, what they made, and what we used it for. */
 function creditItem({ by, year, title, url, use, licence, licenceUrl }: Credit): string {
   const terms = licence && `Licence: ${licenceUrl ? link(licenceUrl, licence) : plain(licence)}`;
-  return `<li><p class="by">${plain(by)}</p><div><p>${link(url, title)}${year ? ` (${year})` : ''}</p><p class="small">${plain(use)}${terms ? ` ${terms}` : ''}</p></div></li>`;
+  return `<li><p class="by">${plain(by)}</p><div>${url && title ? `<p>${link(url, title)}${year ? ` (${year})` : ''}</p>` : ''}<p class="small">${plain(use)}${terms ? ` ${terms}` : ''}</p></div></li>`;
 }
 
 function creditsOf(credits: Credit[]): string {

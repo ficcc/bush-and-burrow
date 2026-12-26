@@ -43,8 +43,9 @@ export interface Credit {
   /** Who made it, as they say it themselves. An organisation when no person is named. */
   by: string;
   year?: number;
-  title: string;
-  url: string;
+  /** Both or neither. Without them the source is thanked by name only, as its site does when the headline is not for children. */
+  title?: string;
+  url?: string;
   /** Other addresses of the same work, or of the people who made it, that the sites also name. */
   also?: string[];
   use: string;

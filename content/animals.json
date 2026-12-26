@@ -8,7 +8,7 @@
     "meet": "Meet the wombat",
     "stands": true,
     "picture": "A grey wombat on red earth at dusk, with gum trees behind it",
-    "about": "In the early 1980s only 35 northern hairy-nosed wombats were left, all in one place. Later some of them got a second home. In 2016 a new male was moved there. One night he went into nine burrows.",
+    "about": "In the early 1980s only 35 northern hairy-nosed wombats were left, all in one place. Later some of them got a second home. In 2016 one more wombat moved there. One night he visited nine burrows.",
     "address": "https://ficcc.github.io/wombat-australia/",
     "story": "story.html",
     "sources": "sources.html",
@@ -18,7 +18,7 @@
       { "name": "Dig a burrow", "to": "story.html#dig", "picture": "dig.webp" },
       { "name": "Beat the sunrise", "to": "story.html#visit", "picture": "visit.webp" },
       { "name": "Watch the videos", "to": "story.html#watch", "picture": "watch.webp" },
-      { "name": "Find the father", "to": "story.html#father", "picture": "father.webp" }
+      { "name": "Who walked by?", "to": "story.html#hair", "picture": "hair.webp" }
     ]
   },
   {

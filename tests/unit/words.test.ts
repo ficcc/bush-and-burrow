@@ -19,8 +19,6 @@ test.each(ANIMALS)('every number about the $id is one that its site gives', ({ i
 
 test('no page says what we do not know', () => {
   for (const page of pages) {
-    // People think that the wombat is a father. No page we found tells of a test.
-    expect(page).not.toMatch(/he (is|became|was) (a|the) (father|dad)|his (young|baby|babies|joey)/i);
     // We found no news of where he is now.
     expect(page).not.toMatch(/still lives|lives there (now|today)|is alive/i);
     // Nobody we thank has said yes to these sites.
@@ -28,6 +26,14 @@ test('no page says what we do not know', () => {
     // Only the map of whales is new every day.
     expect(page).not.toMatch(/updated (daily|every day)/i);
   }
+});
+
+/* The wombat's site is for young children. These are left out there, so they are left out here too. The title of a page that somebody else wrote stays as it is. */
+test('our own words about the wombat leave out what a child would have to ask about', () => {
+  const { title, about, picture, games } = ANIMALS.find((a) => a.id === 'wombat')!;
+  const own = [title, about, picture, ...games.flatMap((g) => [g.name, g.to, g.picture]), ...CREDITS.filter((c) => c.for === 'wombat').map((c) => c.use)];
+  expect(own.length).toBeGreaterThan(15);
+  expect(own.filter((words) => /\b(fathers?|dads?|daddy|males?|females?|breed\w*|births?|born|genes?|dna|droppings?|poo|fights?|fought|die[ds]?|dead|deaths?|killed)\b/i.test(words))).toEqual([]);
 });
 
 test('the thank-you page says that nobody on it approved of the sites', () => {
